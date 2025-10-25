@@ -52,7 +52,7 @@ const QrPage = () => {
 
       case "PDF":
         return (
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center h-full">
             <h1 className="text-2xl font-bold mb-4">PDF Preview</h1>
 
             {/* This will embed the PDF in the page */}
@@ -60,7 +60,7 @@ const QrPage = () => {
               data={qrData.typeData?.pdfUrl || qrData.data?.pdfUrl}
               type="application/pdf"
               width="100%"
-              height="80vh"
+              height="100%"
             >
               <p>
                 PDF preview not available. You can{" "}
@@ -124,9 +124,82 @@ const QrPage = () => {
           </div>
         );
 
+      case "PPTX":
+        return (
+          <div className="flex flex-col items-center gap-4 p-6 text-center">
+            <h2 className="text-2xl font-bold mb-2">PPTX File</h2>
 
+            <img
+              src="/pptx-icon.png"
+              alt="PPTX Icon"
+              className="w-20 h-20 mb-3"
+              onError={(e) => {
+                (e.target as HTMLImageElement).style.display = "none";
+              }}
+            />
 
+            <p className="text-gray-600">
+              {qrData.typeData?.pptxUrl?.split("/").pop() || "PowerPoint File"}
+            </p>
 
+            <iframe
+              src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(
+                qrData.typeData?.pptxUrl
+              )}`}
+              width="100%"
+              height="600px"
+              frameBorder="0"
+              title="PPTX Preview"
+            />
+
+            <a
+              href={qrData.typeData?.pptxUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700 mt-2"
+            >
+              <Download size={18} /> Open / Download PPTX
+            </a>
+          </div>
+        );
+
+      case "EXCEL":
+        return (
+          <div className="flex flex-col items-center gap-4 p-6 text-center">
+            <h2 className="text-2xl font-bold mb-2">Excel File</h2>
+            <img
+              src="/excel-icon.png"
+              alt="Excel Icon"
+              className="w-20 h-20 mb-3"
+              onError={(e) => {
+                (e.target as HTMLImageElement).style.display = "none";
+              }}
+            />
+            <p className="text-gray-600">
+              {qrData.typeData?.excelUrl?.split("/").pop() || "Excel File"}
+            </p>
+
+            {/* ✅ Office Online Excel Preview */}
+            <iframe
+              src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(
+                qrData.typeData?.excelUrl
+              )}`}
+              width="100%"
+              height="600px"
+              frameBorder="0"
+              title="Excel Preview"
+            />
+
+            <a
+              href={qrData.typeData?.excelUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg shadow hover:bg-green-700 mt-2"
+            >
+              <Download size={18} /> Open / Download Excel
+            </a>
+          </div>
+        );
 
       default:
         return <p>Unsupported QR type</p>;

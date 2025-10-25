@@ -56,13 +56,12 @@ const ImageForm: React.FC<ImageFormProps> = ({ typeData, setTypeData }) => {
 
   return (
     <div className="my-4">
-      <label className="text-gray-700 font-medium">Upload Image</label>
-
       {!typeData.imageUrl ? (
         <div
           onDrop={handleDrop}
           onDragOver={(e) => e.preventDefault()}
-          className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-gray-400 cursor-pointer hover:border-blue-500 bg-white rounded-2xl transition"
+          onClick={() => document.getElementById("image-upload")?.click()} // ✅ ensures input opens reliably
+          className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-gray-400 hover:border-blue-500 bg-white rounded-2xl transition cursor-pointer"
         >
           <input
             id="image-upload"
@@ -71,20 +70,13 @@ const ImageForm: React.FC<ImageFormProps> = ({ typeData, setTypeData }) => {
             onChange={handleFileChange}
             className="hidden"
           />
-          <label
-            htmlFor="image-upload"
-            className="flex flex-col items-center justify-center cursor-pointer"
-          >
-            <p className="text-gray-600 text-sm">
-              {loading ? "Uploading..." : "Click or drag image file here"}
-            </p>
-            <p className="text-xs text-gray-400 mt-1">
-              JPG, PNG, GIF allowed
-            </p>
-          </label>
+          <p className="text-gray-600 text-sm">
+            {loading ? "Uploading..." : "Click or drag image file here"}
+          </p>
+          <p className="text-xs text-gray-400 mt-1">JPG, PNG, GIF allowed</p>
         </div>
       ) : (
-        <div className="flex items-center justify-between bg-gray-100 p-4 rounded-lg mt-3">
+        <div className="flex items-center justify-between border-1 p-4 rounded-lg mt-3">
           <div className="flex items-center gap-3">
             <img
               src={typeData.imageUrl}

@@ -1,6 +1,5 @@
 import "./styles/BlogStyles.css"
-
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { baseUrl } from "../../common/constant";
 
 interface Blog {
@@ -18,6 +17,9 @@ interface BlogDetailsProps {
 
 const BlogDetails: React.FC<BlogDetailsProps> = ({ slug }) => {
   const [blog, setBlog] = useState<Blog | null>(null);
+  const [parsedContent, setParsedContent] = useState<string>("");
+  const [headings, setHeadings] = useState<string[]>([]);
+  const contentRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -37,21 +39,57 @@ const BlogDetails: React.FC<BlogDetailsProps> = ({ slug }) => {
     fetchBlog();
   }, [slug]);
 
+  useEffect(() => {
+    if (blog?.content) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(blog.content, "text/html");
+
+      const h1Elements = Array.from(doc.querySelectorAll("h1"));
+      const headingTexts = h1Elements.map((h1, idx) => {
+        h1.setAttribute("id", `heading-${idx}`);
+        return h1.textContent || `Heading ${idx + 1}`;
+      });
+
+      setHeadings(headingTexts);
+      setParsedContent(doc.body.innerHTML); // store parsed HTML separately
+    }
+  }, [blog]);
+
+  const scrollToHeading = (idx: number) => {
+    const heading = document.getElementById(`heading-${idx}`);
+    if (heading) heading.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   if (loading) return <div>Loading...</div>;
   if (!blog) return <div>Blog not found</div>;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 bg-[#F5F5F5]/80 rounded-2xl mt-4 md:mt-8">
-      <img src={blog.coverImageUrl} />
-      {blog.coverImageUrl}
-      <h1 className="text-5xl font-extrabold mb-2 text-center justify-center">{blog.title}</h1>
-      {blog.image && (
-        <img src={blog.image} alt="Cover" className="mb-6 rounded-lg" />
-      )}
-      <div
-        className="blog-content"
-        dangerouslySetInnerHTML={{ __html: blog.content }}
-      />
+    <div className="flex flex-row gap-8">
+      <div className="mx-auto w-full md:w-2/3 p-4 md:p-8 bg-[#F5F5F5]/80 rounded-2xl mt-4 md:mt-8">
+        <h1 className="text-5xl font-extrabold mb-8 text-center justify-center">{blog.title}</h1>
+        <img src={blog.coverImageUrl} />
+        {blog.image && (
+          <img src={blog.image} alt="Cover" className="mb-6 rounded-lg" />
+        )}
+        <div
+          className="blog-content"
+          dangerouslySetInnerHTML={{ __html: parsedContent }}
+        />
+      </div>
+      <div className="mx-auto hidden md:flex flex-col w-1/3 p-8 bg-[#F5F5F5]/80 rounded-2xl mt-4 md:mt-8 max-h-[78vh]">
+        <h2 className="text-4xl font-bold mb-4">Contents</h2>
+        <ul className="space-y-2">
+          {headings.map((heading, idx) => (
+            <li
+              key={idx}
+              className="text-blue-600 cursor-pointer hover:underline"
+              onClick={() => scrollToHeading(idx)}
+            >
+              {heading}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 };

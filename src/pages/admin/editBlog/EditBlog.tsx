@@ -6,7 +6,7 @@ const EditBlog = () => {
   const { slug } = useParams();
 
   return (
-    <div className="bg-gradient-to-r from-blue-200 to-pink-200 p-8 h-full w-full">
+    <div className="bg-gradient-to-r from-blue-200 to-pink-200 p-4 md:p-8 h-full w-full">
       <Navbar />
       <EditBlogForm slug={slug} />
     </div>

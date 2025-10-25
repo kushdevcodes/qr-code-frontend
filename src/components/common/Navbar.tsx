@@ -63,6 +63,12 @@ const Navbar = () => {
               </button>
             )}
             <button
+              onClick={() => navigate("/blog")}
+              className="text-lg font-medium text-[#141414] hover:text-[#036AFF] transition-all cursor-pointer"
+            >
+              BLOGS
+            </button>
+            <button
               onClick={() => navigate("/dashboard")}
               className="text-lg font-medium text-[#141414] hover:text-[#036AFF] transition-all cursor-pointer"
             >
@@ -77,6 +83,12 @@ const Navbar = () => {
           </>
         ) : (
           <>
+            <button
+              onClick={() => navigate("/blog")}
+              className="text-lg font-medium text-[#141414] hover:text-[#036AFF] transition-all cursor-pointer"
+            >
+              BLOGS
+            </button>
             <button
               onClick={() => navigate("/login")}
               className="text-lg font-medium text-[#141414] hover:text-[#036AFF] transition-all cursor-pointer"
@@ -136,6 +148,15 @@ const Navbar = () => {
                   ADMIN
                 </button>
               )}
+              <button
+                onClick={() => {
+                  navigate("/blog");
+                  setIsOpen(false);
+                }}
+                className="text-2xl font-semibold text-[#141414] hover:text-[#036AFF] transition-all"
+              >
+                BLOGS
+              </button>
               <button
                 onClick={() => {
                   navigate("/dashboard");

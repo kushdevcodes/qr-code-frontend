@@ -128,7 +128,7 @@ const EditBlogForm: React.FC<EditBlogProps> = ({ slug }) => {
                             <img
                                 src={coverImageUrl}
                                 alt="Cover Preview"
-                                className="h-64 w-full object-cover rounded-lg border-2 border-gray-300"
+                                className="w-full object-cover rounded-lg border-2 border-gray-300"
                             />
                             {/* Option to clear the cover image */}
                             <button

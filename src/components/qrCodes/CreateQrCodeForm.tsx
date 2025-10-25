@@ -19,6 +19,21 @@ import PdfForm from "./helperForms/PdfForm";
 import AudioForm from "./helperForms/AudioForm";
 import ImageForm from "./helperForms/ImageForm";
 import TextForm from "./helperForms/TextForm";
+import FacebookForm from "./helperForms/FacebookForm";
+import PptxForm from "./helperForms/PptxForm";
+import ExcelForm from "./helperForms/ExcelForm";
+import VideoForm from "./helperForms/VideoForm";
+import InstagramForm from "./helperForms/InstagramForm";
+import TelegramForm from "./helperForms/TelegramForm";
+import GoogleFormForm from "./helperForms/GoogleFormForm";
+import WifiForm from "./helperForms/WifiForm";
+import Office365Form from "./helperForms/Office365Form";
+import CalenderForm from "./helperForms/CalenderForm";
+import LinkedInForm from "./helperForms/LinkedInForm";
+import SpotifyForm from "./helperForms/SpotifyForm";
+import SocialMediaForm from "./helperForms/SocialMediaForm";
+import TwitterForm from "./helperForms/TwitterLink";
+import PaymentForm from "./helperForms/PaymentForm";
 
 const CreateQrCodeForm = () => {
   const { token } = useAuth();
@@ -234,8 +249,16 @@ const CreateQrCodeForm = () => {
             <PhoneForm typeData={typeData} setTypeData={setTypeData} />
           )}
 
+          {qrType === "AUDIO" && (
+            <AudioForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
           {qrType === "YOUTUBE" && (
             <YoutubeForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "FACEBOOK" && (
+            <FacebookForm typeData={typeData} setTypeData={setTypeData} />
           )}
 
           {qrType === "WHATSAPP" && (
@@ -246,12 +269,64 @@ const CreateQrCodeForm = () => {
             <LocationForm typeData={typeData} setTypeData={setTypeData} />
           )}
 
-          {qrType === "UPI" && (
-            <UpiForm typeData={typeData} setTypeData={setTypeData} />
+          {qrType === "PPTX" && (
+            <PptxForm typeData={typeData} setTypeData={setTypeData} />
           )}
 
-          {qrType === "AUDIO" && (
-            <AudioForm typeData={typeData} setTypeData={setTypeData} />
+          {qrType === "EXCEL" && (
+            <ExcelForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "VIDEO" && (
+            <VideoForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "INSTAGRAM" && (
+            <InstagramForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "TELEGRAM" && (
+            <TelegramForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "GOOGLEFORM" && (
+            <GoogleFormForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "WIFI" && (
+            <WifiForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "OFFICE365" && (
+            <Office365Form typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "CALENDER" && (
+            <CalenderForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "LINKEDIN" && (
+            <LinkedInForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "SPOTIFY" && (
+            <SpotifyForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "SOCIALMEDIA" && (
+            <SocialMediaForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "TWITTER" && (
+            <TwitterForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "PAYMENT" && (
+            <PaymentForm typeData={typeData} setTypeData={setTypeData} />
+          )}
+
+          {qrType === "UPI" && (
+            <UpiForm typeData={typeData} setTypeData={setTypeData} />
           )}
 
           <div className="flex justify-between mt-6">
@@ -381,8 +456,16 @@ const CreateQrCodeForm = () => {
                     <PhoneForm typeData={typeData} setTypeData={setTypeData} />
                   )}
 
+                  {qrType === "AUDIO" && (
+                    <AudioForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
                   {qrType === "YOUTUBE" && (
                     <YoutubeForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "FACEBOOK" && (
+                    <FacebookForm typeData={typeData} setTypeData={setTypeData} />
                   )}
 
                   {qrType === "WHATSAPP" && (
@@ -393,12 +476,64 @@ const CreateQrCodeForm = () => {
                     <LocationForm typeData={typeData} setTypeData={setTypeData} />
                   )}
 
-                  {qrType === "UPI" && (
-                    <UpiForm typeData={typeData} setTypeData={setTypeData} />
+                  {qrType === "PPTX" && (
+                    <PptxForm typeData={typeData} setTypeData={setTypeData} />
                   )}
 
-                  {qrType === "AUDIO" && (
-                    <AudioForm typeData={typeData} setTypeData={setTypeData} />
+                  {qrType === "EXCEL" && (
+                    <ExcelForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "VIDEO" && (
+                    <VideoForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "INSTAGRAM" && (
+                    <InstagramForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "TELEGRAM" && (
+                    <TelegramForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "GOOGLEFORM" && (
+                    <GoogleFormForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "WIFI" && (
+                    <WifiForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "OFFICE365" && (
+                    <Office365Form typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "CALENDER" && (
+                    <CalenderForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "LINKEDIN" && (
+                    <LinkedInForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "SPOTIFY" && (
+                    <SpotifyForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "SOCIALMEDIA" && (
+                    <SocialMediaForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "TWITTER" && (
+                    <TwitterForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "PAYMENT" && (
+                    <PaymentForm typeData={typeData} setTypeData={setTypeData} />
+                  )}
+
+                  {qrType === "UPI" && (
+                    <UpiForm typeData={typeData} setTypeData={setTypeData} />
                   )}
                 </div>
               </div>

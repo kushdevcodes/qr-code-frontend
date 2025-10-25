@@ -8,28 +8,21 @@ interface AudioFormProps {
   setTypeData: (data: any) => void;
 }
 
-const AudioForm = ({ typeData, setTypeData }: AudioFormProps) => {
-  const [dragging, setDragging] = useState(false);
-  const [uploading, setUploading] = useState(false);
+const AudioForm: React.FC<AudioFormProps> = ({ typeData, setTypeData }) => {
+  const [loading, setLoading] = useState(false);
   const { token } = useAuth();
 
-  const handleDrop = async (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setDragging(false);
-
-    const file = e.dataTransfer.files[0];
-    if (!file) return;
-
+  const handleFileUpload = async (file: File) => {
     if (!file.type.startsWith("audio/")) {
-      alert("Only audio files are allowed!");
+      alert("Please upload an audio file (MP3, WAV, etc.)");
       return;
     }
 
+    setLoading(true);
     const formData = new FormData();
     formData.append("file", file);
 
     try {
-      setUploading(true);
       const res = await axios.post(`${baseUrl}/upload/audio`, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
@@ -37,48 +30,74 @@ const AudioForm = ({ typeData, setTypeData }: AudioFormProps) => {
         },
       });
 
-      const url = res.data.url;
-      setTypeData({ audioUrl: url });
-    } catch (err) {
-      console.error("Audio upload failed:", err);
-      alert("Upload failed!");
+      setTypeData({ ...typeData, audioUrl: res.data.url });
+    } catch (err: any) {
+      console.error("Audio upload failed:", err.response?.data || err.message);
+      alert("Upload failed: " + (err.response?.data?.message || err.message));
     } finally {
-      setUploading(false);
+      setLoading(false);
     }
   };
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) handleFileUpload(file);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const file = e.dataTransfer.files[0];
+    if (file) handleFileUpload(file);
+  };
+
+  const cancelUpload = () => {
+    setTypeData({ ...typeData, audioUrl: null });
+  };
+
   return (
-    <div>
-      <label className="block text-sm font-medium text-gray-700 mb-2">Upload Audio</label>
-      <div
-        className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition ${
-          dragging ? "border-blue-500 bg-blue-50" : "border-gray-400"
-        }`}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={handleDrop}
-      >
-        {uploading ? (
-          <p className="text-blue-600 font-semibold">Uploading audio...</p>
-        ) : typeData?.audioUrl ? (
-          <div className="flex flex-col items-center">
-            <audio controls src={typeData.audioUrl} className="w-full mb-2" />
+    <div className="my-4">
+      {!typeData.audioUrl ? (
+        <div
+          onDrop={handleDrop}
+          onDragOver={(e) => e.preventDefault()}
+          onClick={() => document.getElementById("audio-upload")?.click()}
+          className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-gray-400 hover:border-blue-500 bg-white rounded-2xl transition cursor-pointer"
+        >
+          <input
+            id="audio-upload"
+            type="file"
+            accept="audio/*"
+            onChange={handleFileChange}
+            className="hidden"
+          />
+
+          <p className="text-gray-600 text-sm">
+            {loading ? "Uploading..." : "Click or drag an audio file here"}
+          </p>
+          <p className="text-xs text-gray-400 mt-1">Only MP3, WAV, etc. allowed</p>
+        </div>
+      ) : (
+        <div className="flex items-center justify-between border p-4 rounded-lg mt-3">
+          <div className="flex flex-col gap-2">
+            <audio controls src={typeData.audioUrl} className="w-64" />
             <a
               href={typeData.audioUrl}
               target="_blank"
-              rel="noreferrer"
-              className="text-blue-600 underline"
+              rel="noopener noreferrer"
+              className="text-blue-600 underline truncate max-w-[250px]"
             >
-              Download Audio
+              {typeData.audioUrl.split("/").pop()}
             </a>
           </div>
-        ) : (
-          <p className="text-gray-600">Drag & drop an audio file here (MP3, WAV, etc.)</p>
-        )}
-      </div>
+
+          <button
+            onClick={cancelUpload}
+            className="px-3 py-1 text-sm rounded-lg bg-red-500 text-white hover:bg-red-600"
+          >
+            Cancel
+          </button>
+        </div>
+      )}
     </div>
   );
 };

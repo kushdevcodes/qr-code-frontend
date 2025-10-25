@@ -15,6 +15,22 @@ import WhatsappForm from "./helperForms/WhatsappForm";
 import LocationForm from "./helperForms/LocationForm";
 import UpiForm from "./helperForms/UpiForm";
 import UploadImage from "../../common/UploadImage";
+import ImageForm from "./helperForms/ImageForm";
+import PdfForm from "./helperForms/PdfForm";
+import TextForm from "./helperForms/TextForm";
+import FacebookForm from "./helperForms/FacebookForm";
+import PptxForm from "./helperForms/PptxForm";
+import ExcelForm from "./helperForms/ExcelForm";
+import VideoForm from "./helperForms/VideoForm";
+import InstagramForm from "./helperForms/InstagramForm";
+import TelegramForm from "./helperForms/TelegramForm";
+import GoogleFormForm from "./helperForms/GoogleFormForm";
+import WifiForm from "./helperForms/WifiForm";
+import CalenderForm from "./helperForms/CalenderForm";
+import SpotifyForm from "./helperForms/SpotifyForm";
+import TwitterForm from "./helperForms/TwitterLink";
+import PaymentForm from "./helperForms/PaymentForm";
+import LinkedInForm from "./helperForms/LinkedInForm";
 
 interface EditQrCodeFormProps {
     id: string | undefined;
@@ -330,8 +346,20 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                         <UrlForm typeData={typeData} setTypeData={setTypeData} />
                                     )}
 
+                                    {qrType === "IMAGE" && (
+                                        <ImageForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
                                     {qrType === "EMAIL" && (
                                         <EmailForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "TEXT" && (
+                                        <TextForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "PDF" && (
+                                        <PdfForm typeData={typeData} setTypeData={setTypeData} />
                                     )}
 
                                     {qrType === "SMS" && (
@@ -346,12 +374,64 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                         <YoutubeForm typeData={typeData} setTypeData={setTypeData} />
                                     )}
 
+                                    {qrType === "FACEBOOK" && (
+                                        <FacebookForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
                                     {qrType === "WHATSAPP" && (
                                         <WhatsappForm typeData={typeData} setTypeData={setTypeData} />
                                     )}
 
                                     {qrType === "LOCATION" && (
                                         <LocationForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "PPTX" && (
+                                        <PptxForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "EXCEL" && (
+                                        <ExcelForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "VIDEO" && (
+                                        <VideoForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "INSTAGRAM" && (
+                                        <InstagramForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "TELEGRAM" && (
+                                        <TelegramForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "GOOGLEFORM" && (
+                                        <GoogleFormForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "WIFI" && (
+                                        <WifiForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "CALENDER" && (
+                                        <CalenderForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "LINKEDIN" && (
+                                        <LinkedInForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "SPOTIFY" && (
+                                        <SpotifyForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "TWITTER" && (
+                                        <TwitterForm typeData={typeData} setTypeData={setTypeData} />
+                                    )}
+
+                                    {qrType === "PAYMENT" && (
+                                        <PaymentForm typeData={typeData} setTypeData={setTypeData} />
                                     )}
 
                                     {qrType === "UPI" && (

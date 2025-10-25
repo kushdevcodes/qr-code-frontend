@@ -56,13 +56,12 @@ const PdfForm: React.FC<PdfFormProps> = ({ typeData, setTypeData }) => {
 
   return (
     <div className="my-4">
-      <label className="text-gray-700 font-medium">Upload PDF</label>
-
       {!typeData.pdfUrl ? (
         <div
           onDrop={handleDrop}
           onDragOver={(e) => e.preventDefault()}
-          className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-gray-400 cursor-pointer hover:border-blue-500 bg-white rounded-2xl transition"
+          onClick={() => document.getElementById("pdf-upload")?.click()} // ✅ fixes unreliable file picker
+          className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-gray-400 hover:border-blue-500 bg-white rounded-2xl transition cursor-pointer"
         >
           <input
             id="pdf-upload"
@@ -71,26 +70,26 @@ const PdfForm: React.FC<PdfFormProps> = ({ typeData, setTypeData }) => {
             onChange={handleFileChange}
             className="hidden"
           />
-          <label
-            htmlFor="pdf-upload"
-            className="flex flex-col items-center justify-center cursor-pointer"
-          >
-            <p className="text-gray-600 text-sm">
-              {loading ? "Uploading..." : "Click or drag PDF file here"}
-            </p>
-            <p className="text-xs text-gray-400 mt-1">Only PDF files allowed</p>
-          </label>
+
+          <p className="text-gray-600 text-sm">
+            {loading ? "Uploading..." : "Click or drag PDF file here"}
+          </p>
+          <p className="text-xs text-gray-400 mt-1">Only PDF files allowed</p>
         </div>
       ) : (
-        <div className="flex items-center justify-between bg-gray-100 p-4 rounded-lg mt-3">
-          <a
-            href={typeData.pdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-600 underline truncate max-w-[70%]"
-          >
-            {typeData.pdfUrl.split("/").pop()}
-          </a>
+        <div className="flex items-center justify-between border-1 p-4 rounded-lg mt-3">
+          <div className="flex items-center gap-3 truncate">
+            {/* <span className="material-icons text-red-500">picture_as_pdf</span> */}
+            <a
+              href={typeData.pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 underline truncate max-w-[250px]"
+            >
+              {typeData.pdfUrl.split("/").pop()}
+            </a>
+          </div>
+
           <button
             onClick={cancelUpload}
             className="px-3 py-1 text-sm rounded-lg bg-red-500 text-white hover:bg-red-600"

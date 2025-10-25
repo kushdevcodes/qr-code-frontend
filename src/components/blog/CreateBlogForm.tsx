@@ -125,7 +125,7 @@ const CreateBlogForm = () => {
                     {/* Cover Image Preview */}
                     {coverImageUrl && (
                         <div className="mt-4">
-                            <img src={coverImageUrl} alt="Cover Preview" className="h-40 w-full object-cover rounded-lg" />
+                            <img src={coverImageUrl} alt="Cover Preview" className="w-full object-cover rounded-lg" />
                         </div>
                     )}
                 </div>
