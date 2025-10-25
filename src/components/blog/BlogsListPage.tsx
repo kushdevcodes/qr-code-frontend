@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { baseUrl } from "../../common/constant";
 
 const BlogsListPage = () => {
     const [blogs, setBlogs] = useState([]);
@@ -9,7 +10,7 @@ const BlogsListPage = () => {
     useEffect(() => {
         const fetchBlogs = async () => {
             try {
-                const res = await fetch("http://localhost:3010/api/blog");
+                const res = await fetch(`${baseUrl}/blog`);
                 const data = await res.json();
                 setBlogs(data);
 
