@@ -1,7 +1,7 @@
 const steps = [
   { step: "1", title: "Create", desc: "Enter your content, customize design, and generate your QR code." },
   { step: "2", title: "Share", desc: "Download and share it anywhere — print, social media, or websites." },
-  { step: "3", title: "Track", desc: "Get real-time analytics on scans, locations, and devices." }
+  // { step: "3", title: "Track", desc: "Get real-time analytics on scans, locations, and devices." }
 ];
 
 const HowItWorks = () => {
