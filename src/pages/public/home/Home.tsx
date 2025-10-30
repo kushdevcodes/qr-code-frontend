@@ -1,6 +1,8 @@
 import Navbar from '../../../components/common/Navbar';
 import Hero from '../../../components/home/Hero';
 import HowItWorks from '../../../components/home/HowItWorks';
+import TypesOfQrCodes from '../../../components/home/TypesOfQrCodes';
+import UnlockMoreFeatuers from '../../../components/home/UnlockMoreFeatuers';
 
 const Home = () => {
 
@@ -9,6 +11,8 @@ const Home = () => {
       <Navbar />
       <Hero />
       <HowItWorks />
+      <UnlockMoreFeatuers />
+      <TypesOfQrCodes />
     </div>
   );
 };
