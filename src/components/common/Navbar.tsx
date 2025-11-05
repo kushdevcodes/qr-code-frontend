@@ -44,10 +44,15 @@ const Navbar = () => {
     <nav className="w-full bg-[#F5F5F5]/80 px-6 py-3 flex justify-between items-center z-50 rounded-2xl relative">
       {/* Logo */}
       <div
-        className="text-2xl font-bold text-[#141414] cursor-pointer "
+        className="text-2xl font-bold text-gray-900 cursor-pointer flex items-center gap-3"
         onClick={() => navigate("/")}
       >
-        QRSONLY
+        <img
+          src="/main-logo.png"
+          alt="logo"
+          className="w-7 h-7 object-contain"
+        />
+        <span>QR'S ONLY</span>
       </div>
 
       {/* Desktop Menu */}
@@ -57,26 +62,26 @@ const Navbar = () => {
             {user?.role === "admin" && (
               <button
                 onClick={() => navigate("/admin/dashboard")}
-                className="text-lg font-medium text-[#141414] hover:text-[#036AFF] transition-all cursor-pointer"
+                className="text-lg font-medium text-gray-800 hover:text-[#036AFF] transition-all cursor-pointer"
               >
                 ADMIN
               </button>
             )}
             <button
               onClick={() => navigate("/blog")}
-              className="text-lg font-medium text-[#141414] hover:text-[#036AFF] transition-all cursor-pointer"
+              className="text-lg font-medium text-gray-800 hover:text-[#036AFF] transition-all cursor-pointer"
             >
               BLOGS
             </button>
             <button
               onClick={() => navigate("/dashboard")}
-              className="text-lg font-medium text-[#141414] hover:text-[#036AFF] transition-all cursor-pointer"
+              className="text-lg font-medium text-gray-800 hover:text-[#036AFF] transition-all cursor-pointer"
             >
               GO TO DASHBOARD
             </button>
             <button
               onClick={handleLogout}
-              className="text-[#e04343] text-lg font-medium px-5 py-2 transition-all cursor-pointer"
+              className="text-[#e04343] text-lg font-medium py-2 transition-all cursor-pointer"
             >
               LOGOUT
             </button>
@@ -85,13 +90,13 @@ const Navbar = () => {
           <>
             <button
               onClick={() => navigate("/blog")}
-              className="text-lg font-medium text-[#141414] hover:text-[#036AFF] transition-all cursor-pointer"
+              className="text-lg font-medium text-gray-800 hover:text-[#036AFF] transition-all cursor-pointer"
             >
               BLOGS
             </button>
             <button
               onClick={() => navigate("/login")}
-              className="text-lg font-medium text-[#141414] hover:text-[#036AFF] transition-all cursor-pointer"
+              className="text-lg font-medium text-gray-800 hover:text-[#036AFF] transition-all cursor-pointer"
             >
               LOGIN
             </button>
@@ -121,10 +126,15 @@ const Navbar = () => {
         >
           <div className="mt-4 mb-4 bg-[#F5F5F5]/80 px-6 py-4.5 flex justify-between items-center rounded-2xl">
             <div
-              className="text-2xl font-bold text-[#141414] cursor-pointer "
+              className="text-2xl font-bold text-gray-800 cursor-pointer flex gap-3"
               onClick={() => navigate("/")}
             >
-              QRSONLY
+              <img
+                src="/main-logo.png"
+                alt="logo"
+                className="w-7 h-7 object-contain"
+              />
+              <span>QR'S ONLY</span>
             </div>
           </div>
           {/* Close Button (Top Right) */}
