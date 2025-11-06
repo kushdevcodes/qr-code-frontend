@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { Menu, X } from "react-feather";
+import { Menu, X, ChevronDown } from "react-feather";
 
 const Navbar = () => {
   const { token, user, logout } = useAuth();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const dropdownRef = useRef<any>(null);
   const buttonRef = useRef<any>(null);
+  const profileRef = useRef<any>(null);
 
   const handleLogout = () => {
     logout();
@@ -17,6 +19,7 @@ const Navbar = () => {
     }, 50);
   };
 
+  // Close profile dropdown if clicked outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (
@@ -27,36 +30,38 @@ const Navbar = () => {
       ) {
         setIsOpen(false);
       }
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(e.target as Node)
+      ) {
+        setProfileOpen(false);
+      }
     };
 
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    } else {
-      document.removeEventListener("mousedown", handleClickOutside);
-    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isOpen]);
+  // Get user initials (for avatar)
+  const getUserInitial = () => {
+    // if (user?.name) return user.name.charAt(0).toUpperCase();
+    if (user?.email) return user.email.charAt(0).toUpperCase();
+    return "?";
+  };
 
   return (
-    <nav className="w-full bg-[#F5F5F5]/80 px-6 py-3 flex justify-between items-center z-50 rounded-2xl relative">
+    <nav className="w-full bg-[#F5F5F5]/80 px-6 py-4 flex justify-between items-center z-50 rounded-2xl relative">
       {/* Logo */}
       <div
         className="text-2xl font-bold text-gray-900 cursor-pointer flex items-center gap-3"
         onClick={() => navigate("/")}
       >
-        <img
-          src="/main-logo.png"
-          alt="logo"
-          className="w-7 h-7 object-contain"
-        />
+        <img src="/main-logo.png" alt="logo" className="w-7 h-7 object-contain" />
         <span>QR'S ONLY</span>
       </div>
 
       {/* Desktop Menu */}
-      <div className="hidden md:flex space-x-4">
+      <div className="hidden md:flex space-x-4 items-center relative">
         {token ? (
           <>
             {user?.role === "admin" && (
@@ -79,12 +84,41 @@ const Navbar = () => {
             >
               GO TO DASHBOARD
             </button>
-            <button
-              onClick={handleLogout}
-              className="text-[#e04343] text-lg font-medium py-2 transition-all cursor-pointer"
+
+            {/* Profile Circle */}
+            <div
+              className="relative"
+              ref={profileRef}
             >
-              LOGOUT
-            </button>
+              <button
+                onClick={() => setProfileOpen(!profileOpen)}
+                className="flex items-center gap-2 px-3 py-1.5 transition-all cursor-pointer w-8 h-8 rounded-full bg-[#036AFF] justify-center text-white font-semibold"
+              >
+                {getUserInitial()}
+
+                {/* </div> */}
+              </button>
+
+              {profileOpen && (
+                <div className="absolute right-0 mt-3 bg-white border w-40 border-gray-200 rounded-lg z-10 shadow-[0_0_20px_rgba(100,100,100,0.5)]">
+                  <button
+                    onClick={() => {
+                      navigate("/account");
+                      setProfileOpen(false);
+                    }}
+                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm"
+                  >
+                    Account
+                  </button>
+                  <button
+                    onClick={handleLogout}
+                    className="block w-full text-left px-4 py-2 text-red-500 hover:bg-gray-100 text-sm"
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
           </>
         ) : (
           <>
@@ -118,7 +152,6 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Dropdown */}
-
       {isOpen && (
         <div
           ref={dropdownRef}
@@ -126,7 +159,7 @@ const Navbar = () => {
         >
           <div className="mt-4 mb-4 bg-[#F5F5F5]/80 px-6 py-4.5 flex justify-between items-center rounded-2xl">
             <div
-              className="text-2xl font-bold text-gray-800 cursor-pointer flex gap-3"
+              className="text-2xl font-bold text-gray-800 cursor-pointer flex items-center gap-3"
               onClick={() => navigate("/")}
             >
               <img
@@ -137,7 +170,7 @@ const Navbar = () => {
               <span>QR'S ONLY</span>
             </div>
           </div>
-          {/* Close Button (Top Right) */}
+
           <button
             onClick={() => setIsOpen(false)}
             className="absolute top-9 right-10"
@@ -176,15 +209,28 @@ const Navbar = () => {
               >
                 GO TO DASHBOARD
               </button>
-              <button
-                onClick={() => {
-                  handleLogout();
-                  setIsOpen(false);
-                }}
-                className="text-2xl font-semibold text-[#e04343] transition-all"
-              >
-                LOGOUT
-              </button>
+
+              {/* Mobile Account & Logout */}
+              <div className="flex flex-col gap-3 mt-4">
+                <button
+                  onClick={() => {
+                    navigate("/account");
+                    setIsOpen(false);
+                  }}
+                  className="text-2xl font-semibold text-[#141414] hover:text-[#036AFF] transition-all"
+                >
+                  ACCOUNT
+                </button>
+                <button
+                  onClick={() => {
+                    handleLogout();
+                    setIsOpen(false);
+                  }}
+                  className="text-2xl font-semibold text-[#e04343] transition-all"
+                >
+                  LOGOUT
+                </button>
+              </div>
             </>
           ) : (
             <>

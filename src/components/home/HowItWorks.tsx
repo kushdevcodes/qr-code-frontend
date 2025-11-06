@@ -13,21 +13,21 @@ const HowItWorks = () => {
       number: 1,
       title: 'Choose the type',
       description:
-        'Choose from all the different types of QRs',
+        "Select the type of QR Code you want to create — whether it's a URL, text, email, phone number, Wi-Fi, vCard, or any other option. Each type serves a unique purpose based on what you want people to scan and see.",
       image: step1,
     },
     {
       number: 2,
       title: 'Enter the details',
       description:
-        'Enter all the information needed in the fields that appear. This could be a link, contact information, text or any other type of info. Once you\'re done, select "Generate."',
+        "Fill in the required information for your chosen QR type. For example, paste a website link, add contact details, or write a custom message. Once done, click Generate QR Code to instantly create your personalized code.",
       image: step2,
     },
     {
       number: 3,
       title: 'Download the QR Code',
       description:
-        'You may choose to have a standard black and white design or choose colors and frames to help you attract more scans. If not, proceed to download your finished Code.',
+        "Choose your preferred design - change colors or keep it simple in classic black and white. When you're satisfied with the look, download your QR Code in high-quality format for print or digital use.",
       image: step3,
     },
   ];
@@ -72,7 +72,7 @@ const HowItWorks = () => {
         Create your QR Code in 3 Steps
       </h1>
 
-      <div ref={timelineRef} className="max-w-5xl mx-auto relative">
+      <div ref={timelineRef} className="max-w-6xl mx-auto relative">
         {/* Vertical timeline */}
         <div
           className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 bg-blue-300"

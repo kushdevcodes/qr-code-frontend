@@ -18,6 +18,7 @@ import QrRedirect from './pages/public/qrRedirect/QrRedirect';
 import QrCodeDetails from './pages/protected/qrcodes/details/QrCodeDetails';
 import EditQrCode from './pages/protected/qrcodes/edit/EditQrCode';
 import QrPage from './pages/public/qrPage/QrPage';
+import Account from './pages/protected/account/Account';
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
         <Route path="/page/:shortCode" element={<QrPage />} />
 
         <Route path="/dashboard" element={<ProtectedRoute element={<Dashboard />}/>} />
+        <Route path="/account" element={<ProtectedRoute element={<Account />} />} />
         <Route path="/qrcodes/create" element={<ProtectedRoute element={<CreateQrCode />} />} />
         <Route path="/qrcodes/details/:id" element={<ProtectedRoute element={<QrCodeDetails />} />} />
         <Route path="/qrcodes/edit/:id" element={<ProtectedRoute element={<EditQrCode />} />} />

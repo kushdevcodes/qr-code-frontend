@@ -116,7 +116,7 @@ const HomeTab = () => {
     }
 
     return (
-        <div className="w-full h-full flex flex-col">
+        <div className="w-full flex flex-col">
             {/* Header */}
             <div className="flex justify-end items-center mb-4 md:mb-5 shrink-0">
                 <button
@@ -129,7 +129,7 @@ const HomeTab = () => {
 
             <div className="overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 grow">
                 {/* Left Section */}
-                <div className="grid grid-cols-2 grid-rows-6 gap-4 md:gap-6">
+                <div className="grid grid-cols-2 grid-rows-1 gap-4 md:gap-6">
                     <div className="row-span-2 bg-white rounded-xl shadow p-4 md:p-6">
                         <p className="text-xl sm:text-2xl font-semibold">TOTAL SCANS</p>
                         <p className="text-4xl sm:text-6xl mt-4 font-bold">{totalScans}</p>
@@ -139,11 +139,13 @@ const HomeTab = () => {
                     </div>
                     <div className="col-span-2 row-span-4 bg-white rounded-xl shadow p-4 md:p-6">
                         <p className="text-xl sm:text-2xl font-semibold text-gray-700 mb-2">Scans Over Time</p>
-                        <ResponsiveContainer width="100%" height={230} className="mt-6">
-                            <LineChart data={scanChartData}>
+                        <ResponsiveContainer width="100%" height={200} className="mt-2">
+                            <LineChart
+                                data={scanChartData}
+                            >
                                 <CartesianGrid strokeDasharray="3 3" />
                                 <XAxis dataKey="date" />
-                                <YAxis />
+                                <YAxis width="auto" />
                                 <Tooltip />
                                 <Line type="monotone" dataKey="scans" stroke="#8884d8" strokeWidth={2} />
                             </LineChart>
@@ -157,7 +159,7 @@ const HomeTab = () => {
                         <></>
                     ) : (
                         recentQrs.map((qr) => (
-                            <div key={qr._id} className="bg-white rounded-xl shadow px-4 sm:px-6 py-2 md:py-4 relative">
+                            <div key={qr._id} className="bg-white rounded-xl shadow px-4 sm:px-6 py-2 md:py-2.5 relative">
                                 <div className="flex flex-row my-2">
                                     <div className="border self-center sm:self-auto">
                                         <CustomQRCode

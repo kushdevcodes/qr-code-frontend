@@ -180,62 +180,71 @@ const ShowQrCodeDetails: React.FC<ShowQrCodeDetailsProps> = ({ id }) => {
 
   if (loading || error || !qrCode || !analytics) {
     return (
-      <div className="grid grid-cols-8 grid-rows-2 mt-8 gap-8 animate-pulse">
-        {/* Left QR Preview Skeleton */}
-        <div className="col-span-2 row-span-2 bg-gray-200 rounded-2xl flex justify-center items-center">
+      <div className="grid grid-cols-8 mt-4 md:mt-8 gap-4 md:gap-8 animate-pulse">
+        {/* Left QR Preview Skeleton (col-span-8 on small, col-span-4 on md, col-span-2 on xl) */}
+        <div className="col-span-8 md:col-span-4 xl:col-span-2 row-span-2 bg-gray-200 rounded-2xl flex justify-center items-center min-h-[400px]">
           <Skeleton className="w-40 h-40" />
         </div>
 
-        {/* QR Details Skeleton */}
-        <div className="col-span-6 bg-gray-200 rounded-2xl p-8 flex flex-col justify-between">
+        {/* QR Details Skeleton (col-span-8 on small, col-span-4 on md, col-span-6 on xl) */}
+        <div className="col-span-8 md:col-span-4 xl:col-span-6 bg-gray-200 rounded-2xl p-6 md:p-8 flex flex-col justify-between min-h-60">
           <Skeleton className="h-8 w-1/3 mb-6" />
-          <Skeleton className="h-4 w-2/3" />
+          <Skeleton className="h-4 w-2/3 mb-4" />
+          <div className="flex justify-between mt-auto">
+            <Skeleton className="h-4 w-1/4" />
+            <Skeleton className="h-4 w-1/4" />
+          </div>
         </div>
 
-        {/* Stats Skeletons */}
-        <div className="col-span-2 bg-gray-200 rounded-2xl p-8">
+        {/* Stats Skeletons 1 & 2 (col-span-8/2 on small/md, col-span-2 on xl) */}
+        <div className="col-span-4 md:col-span-2 bg-gray-200 rounded-2xl p-4 md:p-8">
           <Skeleton className="h-6 w-1/2 mb-4" />
           <Skeleton className="h-12 w-1/3" />
         </div>
 
-        <div className="col-span-2 bg-gray-200 rounded-2xl p-8">
+        <div className="col-span-4 md:col-span-2 bg-gray-200 rounded-2xl p-4 md:p-8">
           <Skeleton className="h-6 w-1/2 mb-4" />
           <Skeleton className="h-12 w-1/3" />
         </div>
 
-        {/* Download/Edit Buttons */}
-        <div className="col-span-2 bg-gray-200 rounded-2xl p-8">
+        {/* Download/Edit Buttons (col-span-8 on small, col-span-4 on md, col-span-2 on xl) */}
+        <div className="col-span-8 md:col-span-4 xl:col-span-2 bg-gray-200 rounded-2xl p-4 md:p-8">
           <Skeleton className="h-12 w-full mb-4" />
           <Skeleton className="h-12 w-full" />
         </div>
 
-        {/* Chart Skeletons */}
-        <div className="col-span-5 bg-gray-200 rounded-2xl p-8">
+        {/* Scans Over Time Chart Skeleton (col-span-8 on small, col-span-5 on md) */}
+        <div className="col-span-8 md:col-span-5 bg-gray-200 rounded-2xl p-4 md:p-8">
           <Skeleton className="h-6 w-1/4 mb-4" />
           <Skeleton className="h-60 w-full" />
         </div>
 
-        <div className="col-span-3 bg-gray-200 rounded-2xl p-8">
+        {/* Device Types Chart Skeleton (col-span-8 on small, col-span-3 on md) */}
+        <div className="col-span-8 md:col-span-3 bg-gray-200 rounded-2xl p-4 md:p-8">
           <Skeleton className="h-6 w-1/4 mb-4" />
           <Skeleton className="h-60 w-full" />
         </div>
 
-        <div className="col-span-4 bg-gray-200 rounded-2xl p-8">
+        {/* Top Browsers Chart Skeleton (col-span-8 on small, col-span-4 on md) */}
+        <div className="col-span-8 md:col-span-4 bg-gray-200 rounded-2xl p-4 md:p-8">
           <Skeleton className="h-6 w-1/4 mb-4" />
           <Skeleton className="h-60 w-full" />
         </div>
 
-        <div className="col-span-4 bg-gray-200 rounded-2xl p-8">
+        {/* Top Countries Chart Skeleton (col-span-8 on small, col-span-4 on md) */}
+        <div className="col-span-8 md:col-span-4 bg-gray-200 rounded-2xl p-4 md:p-8">
           <Skeleton className="h-6 w-1/4 mb-4" />
           <Skeleton className="h-60 w-full" />
         </div>
 
-        <div className="col-span-3 bg-gray-200 rounded-2xl p-8">
+        {/* Hourly Distribution Chart Skeleton (col-span-8 on small, col-span-3 on md) */}
+        <div className="col-span-8 md:col-span-3 bg-gray-200 rounded-2xl p-4 md:p-8">
           <Skeleton className="h-6 w-1/4 mb-4" />
           <Skeleton className="h-60 w-full" />
         </div>
 
-        <div className="col-span-5 bg-gray-200 rounded-2xl p-8">
+        {/* Recent Activity Skeleton (col-span-8 on small, col-span-5 on md) */}
+        <div className="col-span-8 md:col-span-5 bg-gray-200 rounded-2xl p-4 md:p-8">
           <Skeleton className="h-6 w-1/4 mb-4" />
           <Skeleton className="h-60 w-full" />
         </div>
@@ -304,7 +313,7 @@ const ShowQrCodeDetails: React.FC<ShowQrCodeDetailsProps> = ({ id }) => {
           </div>
         </div>
 
-        <div className="col-span-8 md:col-span-4 xl:col-span-6 row-span-1/2 bg-[#F5F5F5]/80 rounded-2xl p-4 md:p-8 flex flex-col justify-between">
+        <div className="col-span-8 md:col-span-4 xl:col-span-6 min-h-60 md:min-h-20 row-span-1/2 bg-[#F5F5F5]/80 rounded-2xl p-6 md:p-8 flex flex-col justify-between">
           <div className="flex justify-between">
             <div>
               <div className="text-3xl font-bold">
@@ -317,7 +326,7 @@ const ShowQrCodeDetails: React.FC<ShowQrCodeDetailsProps> = ({ id }) => {
                 </div>
               </button>
             </div>
-            <div className="flex justify-between items-start">
+            <div className="flex justify-between items-start ">
               <div id="qr-option-dropdown" className="relative">
                 <button
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
@@ -362,11 +371,11 @@ const ShowQrCodeDetails: React.FC<ShowQrCodeDetailsProps> = ({ id }) => {
             </div>
           </div>
 
-          <div className="flex flex-row justify-between items-center">
+          <div className="flex flex-row justify-between items-center mt-">
             <div className="flex flex-row gap-4">
               <div className="flex flex-row gap-2">
-                <Bookmark size={14} className="mt-1.5"/>
-               <p>{qrCode.type.charAt(0).toUpperCase() + qrCode.type.slice(1).toLowerCase()}</p>
+                <Bookmark size={14} className="mt-1.5" />
+                <p>{qrCode.type.charAt(0).toUpperCase() + qrCode.type.slice(1).toLowerCase()}</p>
               </div>
               <div className="flex flex-row gap-2">
                 <Calendar size={14} className="mt-1.5" />
@@ -494,7 +503,7 @@ const ShowQrCodeDetails: React.FC<ShowQrCodeDetailsProps> = ({ id }) => {
             <LineChart data={scanTimeData}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="date" />
-              <YAxis />
+              <YAxis width="auto" />
               <Tooltip />
               <Line type="monotone" dataKey="scans" stroke="#3B82F6" strokeWidth={2} />
             </LineChart>
@@ -530,7 +539,7 @@ const ShowQrCodeDetails: React.FC<ShowQrCodeDetailsProps> = ({ id }) => {
             <BarChart data={browserData}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="name" />
-              <YAxis />
+              <YAxis width="auto" />
               <Tooltip />
               <Bar dataKey="value" fill="#10B981" />
             </BarChart>
@@ -543,7 +552,7 @@ const ShowQrCodeDetails: React.FC<ShowQrCodeDetailsProps> = ({ id }) => {
             <BarChart data={countryData}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="name" />
-              <YAxis />
+              <YAxis width="auto" />
               <Tooltip />
               <Bar dataKey="value" fill="#F59E0B" />
             </BarChart>
@@ -556,7 +565,7 @@ const ShowQrCodeDetails: React.FC<ShowQrCodeDetailsProps> = ({ id }) => {
             <BarChart data={hourlyData}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="hour" />
-              <YAxis />
+              <YAxis width="auto" />
               <Tooltip />
               <Bar dataKey="scans" fill="#8B5CF6" />
             </BarChart>
