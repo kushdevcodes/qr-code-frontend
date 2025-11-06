@@ -1,4 +1,11 @@
-import { BarChart2, Codesandbox, Layers, RefreshCw, FilePlus, Play } from "react-feather";
+import {
+  BarChart2,
+  Codesandbox,
+  Layers,
+  RefreshCw,
+  FilePlus,
+  Play,
+} from "react-feather";
 
 const features = [
   {
@@ -55,19 +62,27 @@ const Features = () => {
         </div>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 auto-rows-[180px] md:auto-rows-[180px] gap-4 md:gap-8">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 auto-rows-auto">
           {features.map((feature, index) => (
             <div
               key={index}
-              className={`${feature.span} bg-white rounded-2xl p-6 flex flex-col justify-between hover:shadow-lg transition-all duration-300 border-2 border-gray-300 hover:border-blue-600 cursor-pointer`}
+              className={`${feature.span} bg-white rounded-2xl p-3 md:p-6 flex flex-col justify-between hover:shadow-lg transition-all duration-300 border-2 border-gray-300 hover:border-blue-600 cursor-pointer h-full`}
             >
-              <div className="flex items-center gap-3">
-                {feature.icon}
-                <h3 className="text-xl font-semibold text-gray-800">
-                  {feature.title}
-                </h3>
+              <div className="flex items-start gap-3">
+                <div className="flex flex-col md:flex-row gap-2">
+                  <div>
+                    {feature.icon}
+                  </div>
+
+                  <h3 className="text-lg md:text-xl font-semibold text-gray-800 leading-snug">
+                    {feature.title}
+                  </h3>
+                </div>
+
               </div>
-              <p className="text-gray-600 text-sm mt-3">{feature.desc}</p>
+              <p className="text-gray-600 text-sm md:text-base mt-3 leading-relaxed">
+                {feature.desc}
+              </p>
             </div>
           ))}
         </div>
