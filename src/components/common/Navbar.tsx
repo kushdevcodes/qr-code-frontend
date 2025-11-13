@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { Menu, X, ChevronDown } from "react-feather";
+import { Menu, X, ChevronDown, LogOut, User } from "react-feather";
 
 const Navbar = () => {
   const { token, user, logout } = useAuth();
@@ -100,21 +100,23 @@ const Navbar = () => {
               </button>
 
               {profileOpen && (
-                <div className="absolute right-0 mt-3 bg-white border w-40 border-gray-200 rounded-lg z-10 shadow-[0_0_20px_rgba(100,100,100,0.5)]">
+                <div className="absolute right-0 mt-3 bg-white border w-36 border-gray-200 rounded-lg z-10 shadow-[0_0_20px_rgba(100,100,100,0.5)]">
                   <button
                     onClick={() => {
                       navigate("/account");
                       setProfileOpen(false);
                     }}
-                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm"
+                    className="w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-100 text-sm flex gap-2"
                   >
-                    Account
+                    <User size={15} className="mt-0.5" />
+                    <span>Account</span>
                   </button>
                   <button
                     onClick={handleLogout}
-                    className="block w-full text-left px-4 py-2 text-red-500 hover:bg-gray-100 text-sm"
+                    className="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100 text-sm flex gap-2"
                   >
-                    Logout
+                    <LogOut size={15} className="mt-0.5" />
+                    <span>Logout</span>
                   </button>
                 </div>
               )}

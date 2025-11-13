@@ -895,7 +895,7 @@ const CreateQrCodeForm = () => {
 
                 <div className="mt-4 md:mt-8">
                   <label className="block text-sm font-medium text-gray-700 mb-2">QR Style</label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+                  <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
                     {[
                       { label: "Square", value: "square", icon: "/qr-styles/square.svg" },
                       { label: "Dots", value: "dots", icon: "/qr-styles/dots.svg" },
@@ -923,7 +923,7 @@ const CreateQrCodeForm = () => {
                   <div className="flex flex-col mt-4">
                     <div>
                       <label className="block text-gray-700 font-semibold mb-1 text-xs">Square Style</label>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+                      <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
                         {[
                           { label: "Square", value: "square", icon: "/edges-square-styles/square.png" },
                           { label: "Dots", value: "dots", icon: "/edges-square-styles/dots.png" },
@@ -1117,7 +1117,7 @@ const CreateQrCodeForm = () => {
                   <div className="flex flex-col mt-4">
                     <div>
                       <label className="block text-gray-700 font-semibold mb-1 text-xs">Dot Style</label>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+                      <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
                         {[
                           { label: "Square", value: "square", icon: "/edges-dot-styles/square.svg" },
                           { label: "Dots", value: "dots", icon: "/edges-dot-styles/dots.svg" },

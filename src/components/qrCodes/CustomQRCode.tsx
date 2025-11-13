@@ -1,4 +1,4 @@
-import { useEffect, useRef, forwardRef, useImperativeHandle } from "react";
+import { useEffect, useRef, forwardRef, useImperativeHandle, useState } from "react";
 import QRCodeStyling from "qr-code-styling";
 import jsPDF from "jspdf";
 
@@ -62,16 +62,74 @@ const CustomQRCode = forwardRef<CustomQRCodeHandle, CustomQRCodeProps>(({
 }, ref) => {
     const divRef = useRef<HTMLDivElement>(null);
     const qrCode = useRef<QRCodeStyling | null>(null);
+    const [processedImage, setProcessedImage] = useState<string | undefined>(undefined);
 
-    const preloadImage = (url: string) => {
-      return new Promise<HTMLImageElement>((resolve, reject) => {
-        const img = new Image();
-        img.src = url;
-        img.crossOrigin = "anonymous"; // Important for S3 images
-        img.onload = () => resolve(img);
-        img.onerror = reject;
-      });
+    const convertImageToBase64 = async (url: string): Promise<string | undefined> => {
+        try {
+            // First try with CORS
+            const response = await fetch(url, { mode: 'cors' });
+            const blob = await response.blob();
+
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result as string);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        } catch (corsError) {
+            console.warn('CORS failed, trying alternative method:', corsError);
+
+            // Fallback: Try loading through Image element without crossOrigin
+            try {
+                return new Promise((resolve, reject) => {
+                    const img = new Image();
+
+                    img.onload = () => {
+                        try {
+                            const canvas = document.createElement('canvas');
+                            canvas.width = img.naturalWidth || img.width;
+                            canvas.height = img.naturalHeight || img.height;
+                            const ctx = canvas.getContext('2d');
+
+                            if (!ctx) {
+                                reject(new Error('Could not get canvas context'));
+                                return;
+                            }
+
+                            ctx.drawImage(img, 0, 0);
+                            const base64 = canvas.toDataURL('image/png');
+                            resolve(base64);
+                        } catch (canvasError) {
+                            console.error('Canvas conversion failed:', canvasError);
+                            // If canvas fails due to CORS, return original URL
+                            resolve(url);
+                        }
+                    };
+
+                    img.onerror = () => {
+                        console.error('Image load failed, using original URL');
+                        resolve(url);
+                    };
+
+                    // Try without crossOrigin first
+                    img.src = url;
+                });
+            } catch (error) {
+                console.error('All image loading methods failed:', error);
+                return url; // Return original URL as last resort
+            }
+        }
     };
+
+     useEffect(() => {
+        if (image) {
+            convertImageToBase64(image).then(base64Image => {
+                setProcessedImage(base64Image);
+            });
+        } else {
+            setProcessedImage(undefined);
+        }
+    }, [image]);
 
     // Initialize once
     useEffect(() => {
@@ -81,7 +139,7 @@ const CustomQRCode = forwardRef<CustomQRCodeHandle, CustomQRCodeProps>(({
             margin,
             data,
             type: "svg",
-            // image: image || undefined,
+            image: processedImage,
             backgroundOptions: backgroundOptions,
             dotsOptions: dotsOptions,
             cornersSquareOptions: cornersSquareOptions,
@@ -105,14 +163,14 @@ const CustomQRCode = forwardRef<CustomQRCodeHandle, CustomQRCodeProps>(({
                 width: size,
                 height: size,
                 margin,
-                image: image,
+                image: processedImage,
                 backgroundOptions: backgroundOptions,
                 dotsOptions: dotsOptions,
                 cornersSquareOptions: cornersSquareOptions,
                 cornersDotOptions: cornersDotOptions
             });
         }
-    }, [data, size, margin, image, backgroundOptions, dotsOptions, cornersSquareOptions, cornersDotOptions]);
+    }, [data, size, margin, processedImage, backgroundOptions, dotsOptions, cornersSquareOptions, cornersDotOptions]);
 
     // Expose download method via ref
     useImperativeHandle(ref, () => ({
@@ -127,7 +185,7 @@ const CustomQRCode = forwardRef<CustomQRCodeHandle, CustomQRCodeProps>(({
                 margin,
                 data,
                 type: "svg", // Always generate as SVG first for best scaling
-                image: image || undefined,
+                image: processedImage,
                 backgroundOptions: backgroundOptions,
                 dotsOptions: dotsOptions,
                 cornersSquareOptions: cornersSquareOptions,

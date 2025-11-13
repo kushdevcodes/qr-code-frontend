@@ -280,8 +280,6 @@ const ShowQrCodeDetails: React.FC<ShowQrCodeDetailsProps> = ({ id }) => {
     scans: count
   }));
 
-  console.log(qrCode)
-
   return (
     <>
       <div className="grid grid-cols-8 grid-rows-1 mt-4 md:mt-8 gap-4 md:gap-8">
