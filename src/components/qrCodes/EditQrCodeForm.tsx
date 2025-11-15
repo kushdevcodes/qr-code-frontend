@@ -492,84 +492,88 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
 
                                             {isDotsGradient ?
                                                 <>
-                                                    <div className="grid gap-4">
-                                                        <div className="flex gap-4">
+                                                    <div className="flex flex-col gap-4">
+                                                        <div className="flex flex-col md:flex-row gap-4">
                                                             {/* Start Color */}
-                                                            <div className="border p-2 rounded-lg">
+                                                            <div className="border flex flex-col border-gray-500 p-2 rounded-lg w-full md:w-1/2">
                                                                 <label className="block text-gray-700 font-semibold text-xs">Start Color</label>
-                                                                <input
-                                                                    value={dotsOptions.gradient.colorStops[0].color}
-                                                                    onChange={(e) =>
-                                                                        setDotsOptions({
-                                                                            ...dotsOptions,
-                                                                            gradient: {
-                                                                                ...dotsOptions.gradient,
-                                                                                colorStops: [
-                                                                                    { ...dotsOptions.gradient.colorStops[0], color: e.target.value },
-                                                                                    dotsOptions.gradient.colorStops[1]
-                                                                                ]
-                                                                            }
-                                                                        })
-                                                                    }
-                                                                    className="outline-none w-36 uppercase"
-                                                                />
-                                                                <ColorPicker
-                                                                    color={dotsOptions.gradient.colorStops[0].color}
-                                                                    onChange={(c) =>
-                                                                        setDotsOptions({
-                                                                            ...dotsOptions,
-                                                                            gradient: {
-                                                                                ...dotsOptions.gradient,
-                                                                                colorStops: [
-                                                                                    { ...dotsOptions.gradient.colorStops[0], color: c },
-                                                                                    dotsOptions.gradient.colorStops[1]
-                                                                                ]
-                                                                            }
-                                                                        })
-                                                                    }
-                                                                />
+                                                                <div className="flex flex-row justify-between items-baseline">
+                                                                    <input
+                                                                        value={dotsOptions.gradient.colorStops[0].color}
+                                                                        onChange={(e) =>
+                                                                            setDotsOptions({
+                                                                                ...dotsOptions,
+                                                                                gradient: {
+                                                                                    ...dotsOptions.gradient,
+                                                                                    colorStops: [
+                                                                                        { ...dotsOptions.gradient.colorStops[0], color: e.target.value },
+                                                                                        dotsOptions.gradient.colorStops[1]
+                                                                                    ]
+                                                                                }
+                                                                            })
+                                                                        }
+                                                                        className="outline-none w-24 uppercase"
+                                                                    />
+                                                                    <ColorPicker
+                                                                        color={dotsOptions.gradient.colorStops[0].color}
+                                                                        onChange={(c) =>
+                                                                            setDotsOptions({
+                                                                                ...dotsOptions,
+                                                                                gradient: {
+                                                                                    ...dotsOptions.gradient,
+                                                                                    colorStops: [
+                                                                                        { ...dotsOptions.gradient.colorStops[0], color: c },
+                                                                                        dotsOptions.gradient.colorStops[1]
+                                                                                    ]
+                                                                                }
+                                                                            })
+                                                                        }
+                                                                    />
+                                                                </div>
                                                             </div>
 
                                                             {/* End Color */}
-                                                            <div className="border p-2 rounded-lg">
+                                                            <div className="border flex flex-col border-gray-500 p-2 rounded-lg w-full md:w-1/2">
                                                                 <label className="block text-gray-700 font-semibold text-xs">End Color</label>
-                                                                <input
-                                                                    value={dotsOptions.gradient.colorStops[1].color}
-                                                                    onChange={(e) =>
-                                                                        setDotsOptions({
-                                                                            ...dotsOptions,
-                                                                            gradient: {
-                                                                                ...dotsOptions.gradient,
-                                                                                colorStops: [
-                                                                                    dotsOptions.gradient.colorStops[0],
-                                                                                    { ...dotsOptions.gradient.colorStops[1], color: e.target.value }
-                                                                                ]
-                                                                            }
-                                                                        })
-                                                                    }
-                                                                    className="outline-none w-36 uppercase"
-                                                                />
-                                                                <ColorPicker
-                                                                    color={dotsOptions.gradient.colorStops[1].color}
-                                                                    onChange={(c) =>
-                                                                        setDotsOptions({
-                                                                            ...dotsOptions,
-                                                                            gradient: {
-                                                                                ...dotsOptions.gradient,
-                                                                                colorStops: [
-                                                                                    dotsOptions.gradient.colorStops[0],
-                                                                                    { ...dotsOptions.gradient.colorStops[1], color: c }
-                                                                                ]
-                                                                            }
-                                                                        })
-                                                                    }
-                                                                />
+                                                                <div className="flex flex-row justify-between items-baseline">
+                                                                    <input
+                                                                        value={dotsOptions.gradient.colorStops[1].color}
+                                                                        onChange={(e) =>
+                                                                            setDotsOptions({
+                                                                                ...dotsOptions,
+                                                                                gradient: {
+                                                                                    ...dotsOptions.gradient,
+                                                                                    colorStops: [
+                                                                                        dotsOptions.gradient.colorStops[0],
+                                                                                        { ...dotsOptions.gradient.colorStops[1], color: e.target.value }
+                                                                                    ]
+                                                                                }
+                                                                            })
+                                                                        }
+                                                                        className="outline-none w-24 uppercase"
+                                                                    />
+                                                                    <ColorPicker
+                                                                        color={dotsOptions.gradient.colorStops[1].color}
+                                                                        onChange={(c) =>
+                                                                            setDotsOptions({
+                                                                                ...dotsOptions,
+                                                                                gradient: {
+                                                                                    ...dotsOptions.gradient,
+                                                                                    colorStops: [
+                                                                                        dotsOptions.gradient.colorStops[0],
+                                                                                        { ...dotsOptions.gradient.colorStops[1], color: c }
+                                                                                    ]
+                                                                                }
+                                                                            })
+                                                                        }
+                                                                    />
+                                                                </div>
                                                             </div>
                                                         </div>
 
                                                         {/* Gradient Type & Rotation */}
-                                                        <div className="flex gap-4">
-                                                            <div className="border p-2 rounded-lg">
+                                                        <div className="flex flex-row gap-4">
+                                                            <div className="border p-2 border-gray-500 rounded-lg w-1/2">
                                                                 <label className="block text-gray-700 font-semibold text-xs">Gradient Type</label>
                                                                 <select
                                                                     value={dotsOptions.gradient.type}
@@ -579,14 +583,14 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                                                             gradient: { ...dotsOptions.gradient, type: e.target.value as "linear" | "radial" }
                                                                         })
                                                                     }
-                                                                    className="border rounded px-2 py-1"
+                                                                    className="rounded w-20/21 outline-none mt-2"
                                                                 >
                                                                     <option value="linear">Linear</option>
                                                                     <option value="radial">Radial</option>
                                                                 </select>
                                                             </div>
 
-                                                            <div className="border p-2 rounded-lg">
+                                                            <div className="border p-2 border-gray-500 rounded-lg w-1/2">
                                                                 <label className="block text-gray-700 font-semibold text-xs">Rotation</label>
                                                                 <input
                                                                     type="number"
@@ -597,7 +601,7 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                                                             gradient: { ...dotsOptions.gradient, rotation: Number(e.target.value) }
                                                                         })
                                                                     }
-                                                                    className="border rounded px-2 py-1 w-24"
+                                                                    className="rounded w-20/21 outline-none mt-2"
                                                                 />
                                                             </div>
                                                         </div>
@@ -605,21 +609,28 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                                 </>
                                                 :
                                                 <>
-                                                    <div className="border p-2 rounded-lg w-1/2">
+                                                    <div className="border border-gray-500 p-2 flex flex-col justify-between rounded-lg w-full md:w-full">
                                                         <label className="block text-gray-700 font-semibold text-xs">Code Color</label>
-                                                        <input
-                                                            value={dotsOptions.color}
-                                                            onChange={(e) =>
-                                                                setDotsOptions({ ...dotsOptions, color: e.target.value, gradient: undefined })
-                                                            }
-                                                            className="outline-none focus:ring-0 focus:border-transparent w-36 uppercase"
-                                                        />
-                                                        <ColorPicker
-                                                            color={dotsOptions.color}
-                                                            onChange={(c) =>
-                                                                setDotsOptions({ ...dotsOptions, color: c, gradient: undefined })
-                                                            }
-                                                        />
+                                                        <div className="flex flex-row justify-between items-baseline">
+                                                            <div>
+                                                                <input
+                                                                    value={dotsOptions.color}
+                                                                    onChange={(e) =>
+                                                                        setDotsOptions({ ...dotsOptions, color: e.target.value, gradient: undefined })
+                                                                    }
+                                                                    className="outline-none focus:ring-0 focus:border-transparent w-24 uppercase"
+                                                                />
+                                                            </div>
+
+                                                            <div>
+                                                                <ColorPicker
+                                                                    color={dotsOptions.color}
+                                                                    onChange={(c) =>
+                                                                        setDotsOptions({ ...dotsOptions, color: c, gradient: undefined })
+                                                                    }
+                                                                />
+                                                            </div>
+                                                        </div>
                                                     </div>
 
                                                 </>
@@ -669,77 +680,82 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
 
                                             {isBackgroundGradient ?
                                                 <>
-                                                    <div className="grid gap-4">
-                                                        <div className="flex gap-4">
-                                                            <div className="border p-2 rounded-lg">
+                                                    <div className="flex flex-col gap-4">
+                                                        <div className="flex flex-col md:flex-row gap-4">
+                                                            <div className="border flex flex-col border-gray-500 p-2 rounded-lg w-full md:w-1/2">
                                                                 <label className="block text-gray-700 font-semibold text-xs">Start Color</label>
-                                                                <input
-                                                                    value={backgroundOptions.gradient.colorStops[0].color}
-                                                                    onChange={(e) =>
-                                                                        setBackgroundOptions({
-                                                                            gradient: {
-                                                                                ...backgroundOptions.gradient,
-                                                                                colorStops: [
-                                                                                    { ...backgroundOptions.gradient.colorStops[0], color: e.target.value },
-                                                                                    backgroundOptions.gradient.colorStops[1],
-                                                                                ],
-                                                                            },
-                                                                        })
-                                                                    }
-                                                                    className="outline-none focus:ring-0 focus:border-transparent w-36 uppercase"
-                                                                />
-                                                                <ColorPicker
-                                                                    color={backgroundOptions.gradient.colorStops[0].color}
-                                                                    onChange={(c) =>
-                                                                        setBackgroundOptions({
-                                                                            gradient: {
-                                                                                ...backgroundOptions.gradient,
-                                                                                colorStops: [
-                                                                                    { ...backgroundOptions.gradient.colorStops[0], color: c },
-                                                                                    backgroundOptions.gradient.colorStops[1],
-                                                                                ],
-                                                                            },
-                                                                        })
-                                                                    }
-                                                                />
+                                                                <div className="flex flex-row justify-between items-baseline">
+                                                                    <input
+                                                                        value={backgroundOptions.gradient.colorStops[0].color}
+                                                                        onChange={(e) =>
+                                                                            setBackgroundOptions({
+                                                                                gradient: {
+                                                                                    ...backgroundOptions.gradient,
+                                                                                    colorStops: [
+                                                                                        { ...backgroundOptions.gradient.colorStops[0], color: e.target.value },
+                                                                                        backgroundOptions.gradient.colorStops[1],
+                                                                                    ],
+                                                                                },
+                                                                            })
+                                                                        }
+                                                                        className="outline-none focus:ring-0 focus:border-transparent w-24 uppercase"
+                                                                    />
+                                                                    <ColorPicker
+                                                                        color={backgroundOptions.gradient.colorStops[0].color}
+                                                                        onChange={(c) =>
+                                                                            setBackgroundOptions({
+                                                                                gradient: {
+                                                                                    ...backgroundOptions.gradient,
+                                                                                    colorStops: [
+                                                                                        { ...backgroundOptions.gradient.colorStops[0], color: c },
+                                                                                        backgroundOptions.gradient.colorStops[1],
+                                                                                    ],
+                                                                                },
+                                                                            })
+                                                                        }
+                                                                    />
+                                                                </div>
+
                                                             </div>
 
-                                                            <div className="border p-2 rounded-lg">
+                                                            <div className="border flex flex-col border-gray-500 p-2 rounded-lg w-full md:w-1/2">
                                                                 <label className="block text-gray-700 font-semibold text-xs">End Color</label>
-                                                                <input
-                                                                    value={backgroundOptions.gradient.colorStops[1].color}
-                                                                    onChange={(e) =>
-                                                                        setBackgroundOptions({
-                                                                            gradient: {
-                                                                                ...backgroundOptions.gradient,
-                                                                                colorStops: [
-                                                                                    backgroundOptions.gradient.colorStops[0],
-                                                                                    { ...backgroundOptions.gradient.colorStops[1], color: e.target.value },
-                                                                                ],
-                                                                            },
-                                                                        })
-                                                                    }
-                                                                    className="outline-none focus:ring-0 focus:border-transparent w-36 uppercase"
-                                                                />
-                                                                <ColorPicker
-                                                                    color={backgroundOptions.gradient.colorStops[1].color}
-                                                                    onChange={(c) =>
-                                                                        setBackgroundOptions({
-                                                                            gradient: {
-                                                                                ...backgroundOptions.gradient,
-                                                                                colorStops: [
-                                                                                    backgroundOptions.gradient.colorStops[0],
-                                                                                    { ...backgroundOptions.gradient.colorStops[1], color: c },
-                                                                                ],
-                                                                            },
-                                                                        })
-                                                                    }
-                                                                />
+                                                                <div className="flex flex-row justify-between items-baseline">
+                                                                    <input
+                                                                        value={backgroundOptions.gradient.colorStops[1].color}
+                                                                        onChange={(e) =>
+                                                                            setBackgroundOptions({
+                                                                                gradient: {
+                                                                                    ...backgroundOptions.gradient,
+                                                                                    colorStops: [
+                                                                                        backgroundOptions.gradient.colorStops[0],
+                                                                                        { ...backgroundOptions.gradient.colorStops[1], color: e.target.value },
+                                                                                    ],
+                                                                                },
+                                                                            })
+                                                                        }
+                                                                        className="outline-none focus:ring-0 focus:border-transparent w-24 uppercase"
+                                                                    />
+                                                                    <ColorPicker
+                                                                        color={backgroundOptions.gradient.colorStops[1].color}
+                                                                        onChange={(c) =>
+                                                                            setBackgroundOptions({
+                                                                                gradient: {
+                                                                                    ...backgroundOptions.gradient,
+                                                                                    colorStops: [
+                                                                                        backgroundOptions.gradient.colorStops[0],
+                                                                                        { ...backgroundOptions.gradient.colorStops[1], color: c },
+                                                                                    ],
+                                                                                },
+                                                                            })
+                                                                        }
+                                                                    />
+                                                                </div>
                                                             </div>
                                                         </div>
 
                                                         <div className="flex gap-4">
-                                                            <div className="border p-2 rounded-lg">
+                                                            <div className="border p-2 border-gray-500 rounded-lg w-1/2">
                                                                 <label className="block text-gray-700 font-semibold text-xs">Gradient Type</label>
                                                                 <select
                                                                     value={backgroundOptions.gradient.type}
@@ -749,14 +765,14 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                                                             gradient: { ...backgroundOptions.gradient, type: e.target.value as "linear" | "radial" },
                                                                         })
                                                                     }
-                                                                    className="border rounded px-2 py-1"
+                                                                    className="rounded w-20/21 outline-none mt-2"
                                                                 >
                                                                     <option value="linear">Linear</option>
                                                                     <option value="radial">Radial</option>
                                                                 </select>
                                                             </div>
 
-                                                            <div className="border p-2 rounded-lg">
+                                                            <div className="border p-2 border-gray-500 rounded-lg w-1/2">
                                                                 <label className="block text-gray-700 font-semibold text-xs">Rotation</label>
                                                                 <input
                                                                     type="number"
@@ -767,7 +783,7 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                                                             gradient: { ...backgroundOptions.gradient, rotation: Number(e.target.value) },
                                                                         })
                                                                     }
-                                                                    className="border rounded px-2 py-1 w-24"
+                                                                    className="rounded w-20/21 outline-none mt-2"
                                                                 />
                                                             </div>
                                                         </div>
@@ -775,17 +791,24 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                                 </>
                                                 :
                                                 <>
-                                                    <div className="border p-2 rounded-lg w-1/2">
+                                                    <div className="border border-gray-500 p-2 flex flex-col justify-between rounded-lg w-full md:w-full">
                                                         <label className="block text-gray-700 font-semibold text-xs">Background Color</label>
-                                                        <input
-                                                            value={backgroundOptions.color}
-                                                            onChange={(e) => setBackgroundOptions({ color: e.target.value })}
-                                                            className="outline-none focus:ring-0 focus:border-transparent w-36 uppercase"
-                                                        />
-                                                        <ColorPicker
-                                                            color={backgroundOptions.color}
-                                                            onChange={(c) => setBackgroundOptions({ color: c, gradient: undefined })}
-                                                        />
+                                                        <div className="flex flex-row justify-between items-baseline">
+                                                            <div>
+                                                                <input
+                                                                    value={backgroundOptions.color}
+                                                                    onChange={(e) => setBackgroundOptions({ color: e.target.value })}
+                                                                    className="outline-none focus:ring-0 focus:border-transparent w-24 uppercase"
+                                                                />
+                                                            </div>
+
+                                                            <div>
+                                                                <ColorPicker
+                                                                    color={backgroundOptions.color}
+                                                                    onChange={(c) => setBackgroundOptions({ color: c, gradient: undefined })}
+                                                                />
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </>
                                             }
@@ -891,80 +914,84 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                             {isCornersSquareGradient ? (
                                                 <>
                                                     {/* Gradient picker UI — same structure as dotsOptions */}
-                                                    <div className="flex gap-4">
-                                                        <div className="border p-2 rounded-lg">
+                                                    <div className="flex flex-col md:flex-row gap-4">
+                                                        <div className="border flex flex-col border-gray-500 p-2 rounded-lg w-full md:w-1/2">
                                                             <label className="block text-gray-700 font-semibold text-xs">Start Color</label>
-                                                            <input
-                                                                value={cornersSquareOptions.gradient.colorStops[0].color}
-                                                                onChange={(e) =>
-                                                                    setCornersSquareOptions({
-                                                                        ...cornersSquareOptions,
-                                                                        gradient: {
-                                                                            ...cornersSquareOptions.gradient,
-                                                                            colorStops: [
-                                                                                { ...cornersSquareOptions.gradient.colorStops[0], color: e.target.value },
-                                                                                cornersSquareOptions.gradient.colorStops[1]
-                                                                            ]
-                                                                        }
-                                                                    })
-                                                                }
-                                                                className="outline-none w-36 uppercase"
-                                                            />
-                                                            <ColorPicker
-                                                                color={cornersSquareOptions.gradient.colorStops[0].color}
-                                                                onChange={(c) =>
-                                                                    setCornersSquareOptions({
-                                                                        ...cornersSquareOptions,
-                                                                        gradient: {
-                                                                            ...cornersSquareOptions.gradient,
-                                                                            colorStops: [
-                                                                                { ...cornersSquareOptions.gradient.colorStops[0], color: c },
-                                                                                cornersSquareOptions.gradient.colorStops[1]
-                                                                            ]
-                                                                        }
-                                                                    })
-                                                                }
-                                                            />
+                                                            <div className="flex flex-row justify-between items-baseline">
+                                                                <input
+                                                                    value={cornersSquareOptions.gradient.colorStops[0].color}
+                                                                    onChange={(e) =>
+                                                                        setCornersSquareOptions({
+                                                                            ...cornersSquareOptions,
+                                                                            gradient: {
+                                                                                ...cornersSquareOptions.gradient,
+                                                                                colorStops: [
+                                                                                    { ...cornersSquareOptions.gradient.colorStops[0], color: e.target.value },
+                                                                                    cornersSquareOptions.gradient.colorStops[1]
+                                                                                ]
+                                                                            }
+                                                                        })
+                                                                    }
+                                                                    className="outline-none w-24 uppercase"
+                                                                />
+                                                                <ColorPicker
+                                                                    color={cornersSquareOptions.gradient.colorStops[0].color}
+                                                                    onChange={(c) =>
+                                                                        setCornersSquareOptions({
+                                                                            ...cornersSquareOptions,
+                                                                            gradient: {
+                                                                                ...cornersSquareOptions.gradient,
+                                                                                colorStops: [
+                                                                                    { ...cornersSquareOptions.gradient.colorStops[0], color: c },
+                                                                                    cornersSquareOptions.gradient.colorStops[1]
+                                                                                ]
+                                                                            }
+                                                                        })
+                                                                    }
+                                                                />
+                                                            </div>
                                                         </div>
 
-                                                        <div className="border p-2 rounded-lg">
+                                                        <div className="border flex flex-col border-gray-500 p-2 rounded-lg w-full md:w-1/2">
                                                             <label className="block text-gray-700 font-semibold text-xs">End Color</label>
-                                                            <input
-                                                                value={cornersSquareOptions.gradient.colorStops[1].color}
-                                                                onChange={(e) =>
-                                                                    setCornersSquareOptions({
-                                                                        ...cornersSquareOptions,
-                                                                        gradient: {
-                                                                            ...cornersSquareOptions.gradient,
-                                                                            colorStops: [
-                                                                                cornersSquareOptions.gradient.colorStops[0],
-                                                                                { ...cornersSquareOptions.gradient.colorStops[1], color: e.target.value }
-                                                                            ]
-                                                                        }
-                                                                    })
-                                                                }
-                                                                className="outline-none w-36 uppercase"
-                                                            />
-                                                            <ColorPicker
-                                                                color={cornersSquareOptions.gradient.colorStops[1].color}
-                                                                onChange={(c) =>
-                                                                    setCornersSquareOptions({
-                                                                        ...cornersSquareOptions,
-                                                                        gradient: {
-                                                                            ...cornersSquareOptions.gradient,
-                                                                            colorStops: [
-                                                                                cornersSquareOptions.gradient.colorStops[0],
-                                                                                { ...cornersSquareOptions.gradient.colorStops[1], color: c }
-                                                                            ]
-                                                                        }
-                                                                    })
-                                                                }
-                                                            />
+                                                            <div className="flex flex-row justify-between items-baseline">
+                                                                <input
+                                                                    value={cornersSquareOptions.gradient.colorStops[1].color}
+                                                                    onChange={(e) =>
+                                                                        setCornersSquareOptions({
+                                                                            ...cornersSquareOptions,
+                                                                            gradient: {
+                                                                                ...cornersSquareOptions.gradient,
+                                                                                colorStops: [
+                                                                                    cornersSquareOptions.gradient.colorStops[0],
+                                                                                    { ...cornersSquareOptions.gradient.colorStops[1], color: e.target.value }
+                                                                                ]
+                                                                            }
+                                                                        })
+                                                                    }
+                                                                    className="outline-none w-24 uppercase"
+                                                                />
+                                                                <ColorPicker
+                                                                    color={cornersSquareOptions.gradient.colorStops[1].color}
+                                                                    onChange={(c) =>
+                                                                        setCornersSquareOptions({
+                                                                            ...cornersSquareOptions,
+                                                                            gradient: {
+                                                                                ...cornersSquareOptions.gradient,
+                                                                                colorStops: [
+                                                                                    cornersSquareOptions.gradient.colorStops[0],
+                                                                                    { ...cornersSquareOptions.gradient.colorStops[1], color: c }
+                                                                                ]
+                                                                            }
+                                                                        })
+                                                                    }
+                                                                />
+                                                            </div>
                                                         </div>
                                                     </div>
 
-                                                    <div className="flex gap-4 mt-4">
-                                                        <div className="border p-2 rounded-lg">
+                                                    <div className="flex flex-row gap-4 mt-4">
+                                                        <div className="border p-2 border-gray-500 rounded-lg w-1/2">
                                                             <label className="block text-gray-700 font-semibold text-xs">Gradient Type</label>
                                                             <select
                                                                 value={cornersSquareOptions.gradient.type}
@@ -974,14 +1001,14 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                                                         gradient: { ...cornersSquareOptions.gradient, type: e.target.value as "linear" | "radial" }
                                                                     })
                                                                 }
-                                                                className="border rounded px-2 py-1"
+                                                                className="rounded w-20/21 outline-none mt-2"
                                                             >
                                                                 <option value="linear">Linear</option>
                                                                 <option value="radial">Radial</option>
                                                             </select>
                                                         </div>
 
-                                                        <div className="border p-2 rounded-lg">
+                                                        <div className="border p-2 border-gray-500 rounded-lg w-1/2">
                                                             <label className="block text-gray-700 font-semibold text-xs">Rotation</label>
                                                             <input
                                                                 type="number"
@@ -992,23 +1019,30 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                                                         gradient: { ...cornersSquareOptions.gradient, rotation: Number(e.target.value) }
                                                                     })
                                                                 }
-                                                                className="border rounded px-2 py-1 w-24"
+                                                                className="rounded w-20/21 outline-none mt-2"
                                                             />
                                                         </div>
                                                     </div>
                                                 </>
                                             ) : (
-                                                <div className="border p-2 rounded-lg w-1/2">
+                                                <div className="border border-gray-500 p-2 flex flex-col justify-between rounded-lg w-full md:w-full">
                                                     <label className="block text-gray-700 font-semibold text-xs">Square Color</label>
-                                                    <input
-                                                        value={cornersSquareOptions.color}
-                                                        onChange={(e) => setCornersSquareOptions({ ...cornersSquareOptions, color: e.target.value, gradient: undefined })}
-                                                        className="outline-none w-36 uppercase"
-                                                    />
-                                                    <ColorPicker
-                                                        color={cornersSquareOptions.color}
-                                                        onChange={(c) => setCornersSquareOptions({ ...cornersSquareOptions, color: c, gradient: undefined })}
-                                                    />
+                                                    <div className="flex flex-row justify-between items-baseline">
+                                                        <div>
+                                                            <input
+                                                                value={cornersSquareOptions.color}
+                                                                onChange={(e) => setCornersSquareOptions({ ...cornersSquareOptions, color: e.target.value, gradient: undefined })}
+                                                                className="outline-none w-24 uppercase"
+                                                            />
+                                                        </div>
+
+                                                        <div>
+                                                            <ColorPicker
+                                                                color={cornersSquareOptions.color}
+                                                                onChange={(c) => setCornersSquareOptions({ ...cornersSquareOptions, color: c, gradient: undefined })}
+                                                            />
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             )}
                                         </div>
@@ -1086,80 +1120,84 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                             {isCornersDotGradient ? (
                                                 <>
                                                     {/* Gradient picker UI — same structure as dotsOptions */}
-                                                    <div className="flex gap-4">
-                                                        <div className="border p-2 rounded-lg">
+                                                    <div className="flex flex-col md:flex-row gap-4">
+                                                        <div className="border flex flex-col border-gray-500 p-2 rounded-lg w-full md:w-1/2">
                                                             <label className="block text-gray-700 font-semibold text-xs">Start Color</label>
-                                                            <input
-                                                                value={cornersDotOptions.gradient.colorStops[0].color}
-                                                                onChange={(e) =>
-                                                                    setCornersDotOptions({
-                                                                        ...cornersDotOptions,
-                                                                        gradient: {
-                                                                            ...cornersDotOptions.gradient,
-                                                                            colorStops: [
-                                                                                { ...cornersDotOptions.gradient.colorStops[0], color: e.target.value },
-                                                                                cornersDotOptions.gradient.colorStops[1]
-                                                                            ]
-                                                                        }
-                                                                    })
-                                                                }
-                                                                className="outline-none w-36 uppercase"
-                                                            />
-                                                            <ColorPicker
-                                                                color={cornersDotOptions.gradient.colorStops[0].color}
-                                                                onChange={(c) =>
-                                                                    setCornersDotOptions({
-                                                                        ...cornersDotOptions,
-                                                                        gradient: {
-                                                                            ...cornersDotOptions.gradient,
-                                                                            colorStops: [
-                                                                                { ...cornersDotOptions.gradient.colorStops[0], color: c },
-                                                                                cornersDotOptions.gradient.colorStops[1]
-                                                                            ]
-                                                                        }
-                                                                    })
-                                                                }
-                                                            />
+                                                            <div className="flex flex-row justify-between items-baseline">
+                                                                <input
+                                                                    value={cornersDotOptions.gradient.colorStops[0].color}
+                                                                    onChange={(e) =>
+                                                                        setCornersDotOptions({
+                                                                            ...cornersDotOptions,
+                                                                            gradient: {
+                                                                                ...cornersDotOptions.gradient,
+                                                                                colorStops: [
+                                                                                    { ...cornersDotOptions.gradient.colorStops[0], color: e.target.value },
+                                                                                    cornersDotOptions.gradient.colorStops[1]
+                                                                                ]
+                                                                            }
+                                                                        })
+                                                                    }
+                                                                    className="outline-none w-24 uppercase"
+                                                                />
+                                                                <ColorPicker
+                                                                    color={cornersDotOptions.gradient.colorStops[0].color}
+                                                                    onChange={(c) =>
+                                                                        setCornersDotOptions({
+                                                                            ...cornersDotOptions,
+                                                                            gradient: {
+                                                                                ...cornersDotOptions.gradient,
+                                                                                colorStops: [
+                                                                                    { ...cornersDotOptions.gradient.colorStops[0], color: c },
+                                                                                    cornersDotOptions.gradient.colorStops[1]
+                                                                                ]
+                                                                            }
+                                                                        })
+                                                                    }
+                                                                />
+                                                            </div>
                                                         </div>
 
-                                                        <div className="border p-2 rounded-lg">
+                                                        <div className="border flex flex-col border-gray-500 p-2 rounded-lg w-full md:w-1/2">
                                                             <label className="block text-gray-700 font-semibold text-xs">End Color</label>
-                                                            <input
-                                                                value={cornersDotOptions.gradient.colorStops[1].color}
-                                                                onChange={(e) =>
-                                                                    setCornersDotOptions({
-                                                                        ...cornersDotOptions,
-                                                                        gradient: {
-                                                                            ...cornersDotOptions.gradient,
-                                                                            colorStops: [
-                                                                                cornersDotOptions.gradient.colorStops[0],
-                                                                                { ...cornersDotOptions.gradient.colorStops[1], color: e.target.value }
-                                                                            ]
-                                                                        }
-                                                                    })
-                                                                }
-                                                                className="outline-none w-36 uppercase"
-                                                            />
-                                                            <ColorPicker
-                                                                color={cornersDotOptions.gradient.colorStops[1].color}
-                                                                onChange={(c) =>
-                                                                    setCornersDotOptions({
-                                                                        ...cornersDotOptions,
-                                                                        gradient: {
-                                                                            ...cornersDotOptions.gradient,
-                                                                            colorStops: [
-                                                                                cornersDotOptions.gradient.colorStops[0],
-                                                                                { ...cornersDotOptions.gradient.colorStops[1], color: c }
-                                                                            ]
-                                                                        }
-                                                                    })
-                                                                }
-                                                            />
+                                                            <div className="flex flex-row justify-between items-baseline"> 
+                                                                <input
+                                                                    value={cornersDotOptions.gradient.colorStops[1].color}
+                                                                    onChange={(e) =>
+                                                                        setCornersDotOptions({
+                                                                            ...cornersDotOptions,
+                                                                            gradient: {
+                                                                                ...cornersDotOptions.gradient,
+                                                                                colorStops: [
+                                                                                    cornersDotOptions.gradient.colorStops[0],
+                                                                                    { ...cornersDotOptions.gradient.colorStops[1], color: e.target.value }
+                                                                                ]
+                                                                            }
+                                                                        })
+                                                                    }
+                                                                    className="outline-none w-24 uppercase"
+                                                                />
+                                                                <ColorPicker
+                                                                    color={cornersDotOptions.gradient.colorStops[1].color}
+                                                                    onChange={(c) =>
+                                                                        setCornersDotOptions({
+                                                                            ...cornersDotOptions,
+                                                                            gradient: {
+                                                                                ...cornersDotOptions.gradient,
+                                                                                colorStops: [
+                                                                                    cornersDotOptions.gradient.colorStops[0],
+                                                                                    { ...cornersDotOptions.gradient.colorStops[1], color: c }
+                                                                                ]
+                                                                            }
+                                                                        })
+                                                                    }
+                                                                />
+                                                            </div>
                                                         </div>
                                                     </div>
 
-                                                    <div className="flex gap-4 mt-4">
-                                                        <div className="border p-2 rounded-lg">
+                                                    <div className="flex flex-row gap-4 mt-4">
+                                                        <div className="border p-2 border-gray-500 rounded-lg w-1/2">
                                                             <label className="block text-gray-700 font-semibold text-xs">Gradient Type</label>
                                                             <select
                                                                 value={cornersDotOptions.gradient.type}
@@ -1169,14 +1207,14 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                                                         gradient: { ...cornersDotOptions.gradient, type: e.target.value as "linear" | "radial" }
                                                                     })
                                                                 }
-                                                                className="border rounded px-2 py-1"
+                                                                className="rounded w-20/21 outline-none mt-2"
                                                             >
                                                                 <option value="linear">Linear</option>
                                                                 <option value="radial">Radial</option>
                                                             </select>
                                                         </div>
 
-                                                        <div className="border p-2 rounded-lg">
+                                                        <div className="border p-2 border-gray-500 rounded-lg w-1/2">
                                                             <label className="block text-gray-700 font-semibold text-xs">Rotation</label>
                                                             <input
                                                                 type="number"
@@ -1187,23 +1225,30 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                                                                         gradient: { ...cornersDotOptions.gradient, rotation: Number(e.target.value) }
                                                                     })
                                                                 }
-                                                                className="border rounded px-2 py-1 w-24"
+                                                                className="rounded w-20/21 outline-none mt-2"
                                                             />
                                                         </div>
                                                     </div>
                                                 </>
                                             ) : (
-                                                <div className="border p-2 rounded-lg w-1/2">
+                                                <div className="border border-gray-500 p-2 flex flex-col justify-between rounded-lg w-full md:w-full">
                                                     <label className="block text-gray-700 font-semibold text-xs">Dot Color</label>
-                                                    <input
-                                                        value={cornersDotOptions.color}
-                                                        onChange={(e) => setCornersDotOptions({ ...cornersDotOptions, color: e.target.value, gradient: undefined })}
-                                                        className="outline-none w-36 uppercase"
-                                                    />
-                                                    <ColorPicker
-                                                        color={cornersDotOptions.color}
-                                                        onChange={(c) => setCornersDotOptions({ ...cornersDotOptions, color: c, gradient: undefined })}
-                                                    />
+                                                    <div className="flex flex-row justify-between items-baseline">
+                                                        <div>
+                                                            <input
+                                                                value={cornersDotOptions.color}
+                                                                onChange={(e) => setCornersDotOptions({ ...cornersDotOptions, color: e.target.value, gradient: undefined })}
+                                                                className="outline-none w-24 uppercase"
+                                                            />
+                                                        </div>
+
+                                                        <div>
+                                                            <ColorPicker
+                                                                color={cornersDotOptions.color}
+                                                                onChange={(c) => setCornersDotOptions({ ...cornersDotOptions, color: c, gradient: undefined })}
+                                                            />
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             )}
                                         </div>
