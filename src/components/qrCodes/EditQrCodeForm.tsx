@@ -200,66 +200,195 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
     }
   };
 
-
   if (loading || error) {
     return (
-      <div className="grid grid-cols-3 h-[78vh] gap-8 mt-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 h-auto md:h-[78vh] gap-4 md:gap-8 mt-4 md:mt-8">
         {/* Left: iPhone preview skeleton */}
-        <div className="flex justify-center bg-[#F5F5F5]/80 rounded-2xl relative">
-          <Skeleton className="h-[calc(100vh-300px)] w-[200px] mt-32 rounded-xl" />
+        <div className="flex flex-col items-center justify-between bg-[#F5F5F5]/80 rounded-2xl relative p-4 md:p-8 min-h-[400px] md:min-h-0">
+          {/* iPhone frame skeleton */}
+          <div className="flex-1 flex items-center justify-center w-full">
+            <Skeleton className="h-[300px] sm:h-[400px] md:h-[calc(100vh-400px)] md:mt-[20%] w-[80%] md:w-[280px] rounded-2xl" />
+          </div>
 
-
-          <div className="absolute top-[85%]">
-            <Skeleton className="h-16 w-80 rounded-xl" />
+          {/* Save button skeleton */}
+          <div className="w-full mt-4 md:mt-6">
+            <Skeleton className="h-12 sm:h-14 md:h-16 w-full rounded-xl" />
           </div>
         </div>
 
         {/* Right: form skeleton */}
-        <div className="bg-[#F5F5F5]/80 rounded-2xl p-8 col-span-2 gap-6 overflow-y-scroll custom-scrollbar">
-          {/* Name */}
-          <div className="mb-6">
-            <Skeleton className="h-6 w-28 mb-2" />
-            <Skeleton className="h-10 w-full rounded-lg" />
+        <div className="bg-[#F5F5F5]/80 rounded-2xl p-4 sm:p-6 md:p-8 col-span-1 md:col-span-2 overflow-y-auto custom-scrollbar">
+          {/* Tab navigation skeleton */}
+          <div className="flex justify-center gap-8 sm:gap-12 md:gap-16 lg:gap-24 py-3 sm:py-4 rounded-2xl border-b bg-white border-gray-300 mb-4 sm:mb-6">
+            <Skeleton className="h-6 sm:h-7 w-16 sm:w-20" />
+            <Skeleton className="h-6 sm:h-7 w-16 sm:w-20" />
           </div>
 
-          {/* Content */}
-          {/* <div className="mb-6">
-                        <Skeleton className="h-6 w-32 mb-2" />
-                        <Skeleton className="h-10 w-full rounded-lg" />
-                    </div> */}
-
-          {/* QR Colors */}
-          <div className="mb-6">
-            <Skeleton className="h-6 w-40 mb-3" />
-            <div className="flex gap-4">
-              <Skeleton className="h-20 w-40 rounded-lg" />
-              <Skeleton className="h-20 w-40 rounded-lg" />
+          {/* Form content skeleton */}
+          <div className="space-y-4 sm:space-y-6 md:space-y-8">
+            {/* Name field */}
+            <div>
+              <Skeleton className="h-4 sm:h-5 w-20 sm:w-24 mb-2" />
+              <Skeleton className="h-10 sm:h-11 w-full rounded-lg" />
             </div>
-          </div>
 
-          {/* QR Style */}
-          <div className="mb-6">
-            <Skeleton className="h-6 w-28 mb-3" />
-            <div className="flex gap-4">
-              {[1, 2, 3, 4].map((i) => (
-                <Skeleton key={i} className="h-16 w-16 rounded-lg" />
-              ))}
+            {/* QR Data / Content field */}
+            <div>
+              <Skeleton className="h-4 sm:h-5 w-24 sm:w-28 mb-2" />
+              <Skeleton className="h-10 sm:h-11 w-full rounded-lg" />
             </div>
-          </div>
 
-          {/* Edges */}
-          <div className="mb-6">
-            <Skeleton className="h-6 w-20 mb-3" />
-            <div className="flex gap-4">
-              {[1, 2, 3].map((i) => (
-                <Skeleton key={i} className="h-16 w-16 rounded-lg" />
-              ))}
+            {/* QR Colors section */}
+            <div>
+              <Skeleton className="h-5 sm:h-6 w-28 sm:w-32 mb-3" />
+              <div className="flex flex-col xl:flex-row gap-3 sm:gap-4">
+                {/* Code Color box */}
+                <div className="bg-white p-3 sm:p-4 rounded-2xl w-full xl:w-1/2">
+                  <Skeleton className="h-4 w-20 sm:w-24 mb-3" />
+                  <div className="flex gap-4 sm:gap-6 mb-3 sm:mb-4">
+                    <Skeleton className="h-5 w-12 sm:w-14" />
+                    <Skeleton className="h-5 w-16 sm:w-20" />
+                  </div>
+                  <Skeleton className="h-16 sm:h-20 w-full rounded-lg" />
+                </div>
+
+                {/* Background Color box */}
+                <div className="bg-white p-3 sm:p-4 rounded-2xl w-full xl:w-1/2">
+                  <Skeleton className="h-4 w-28 sm:w-32 mb-3" />
+                  <div className="flex gap-4 sm:gap-6 mb-3 sm:mb-4">
+                    <Skeleton className="h-5 w-12 sm:w-14" />
+                    <Skeleton className="h-5 w-16 sm:w-20" />
+                  </div>
+                  <Skeleton className="h-16 sm:h-20 w-full rounded-lg" />
+                </div>
+              </div>
+            </div>
+
+            {/* QR Style section */}
+            <div>
+              <Skeleton className="h-5 sm:h-6 w-24 sm:w-28 mb-3" />
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3 md:gap-4">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <Skeleton key={i} className="aspect-square w-full rounded-lg" />
+                ))}
+              </div>
+            </div>
+
+            {/* Edges section */}
+            <div>
+              <Skeleton className="h-5 sm:h-6 w-16 sm:w-20 mb-3" />
+
+              {/* Square Style */}
+              <div className="mb-4 sm:mb-6">
+                <Skeleton className="h-4 w-24 sm:w-28 mb-2" />
+                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3 md:gap-4">
+                  {[1, 2, 3, 4, 5, 6].map((i) => (
+                    <Skeleton key={i} className="aspect-square w-full rounded-lg" />
+                  ))}
+                </div>
+              </div>
+
+              {/* Square Color picker */}
+              <div className="bg-white p-3 sm:p-4 rounded-2xl w-full xl:w-1/2 mb-4 sm:mb-6">
+                <Skeleton className="h-4 w-24 sm:w-28 mb-3" />
+                <div className="flex gap-4 sm:gap-6 mb-3 sm:mb-4">
+                  <Skeleton className="h-5 w-12 sm:w-14" />
+                  <Skeleton className="h-5 w-16 sm:w-20" />
+                </div>
+                <Skeleton className="h-16 sm:h-20 w-full rounded-lg" />
+              </div>
+
+              {/* Dot Style */}
+              <div className="mb-4 sm:mb-6">
+                <Skeleton className="h-4 w-20 sm:w-24 mb-2" />
+                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3 md:gap-4">
+                  {[1, 2, 3, 4, 5, 6].map((i) => (
+                    <Skeleton key={i} className="aspect-square w-full rounded-lg" />
+                  ))}
+                </div>
+              </div>
+
+              {/* Dot Color picker */}
+              <div className="bg-white p-3 sm:p-4 rounded-2xl w-full xl:w-1/2">
+                <Skeleton className="h-4 w-20 sm:w-24 mb-3" />
+                <div className="flex gap-4 sm:gap-6 mb-3 sm:mb-4">
+                  <Skeleton className="h-5 w-12 sm:w-14" />
+                  <Skeleton className="h-5 w-16 sm:w-20" />
+                </div>
+                <Skeleton className="h-16 sm:h-20 w-full rounded-lg" />
+              </div>
+            </div>
+
+            {/* Upload Image section */}
+            <div>
+              <Skeleton className="h-32 sm:h-40 w-full rounded-lg" />
             </div>
           </div>
         </div>
       </div>
     );
   }
+
+
+  // if (loading || error) {
+  //   return (
+  //     <div className="grid grid-cols-3 h-[78vh] gap-8 mt-8">
+  //       {/* Left: iPhone preview skeleton */}
+  //       <div className="flex justify-center bg-[#F5F5F5]/80 rounded-2xl relative">
+  //         <Skeleton className="h-[calc(100vh-300px)] w-[200px] mt-32 rounded-xl" />
+
+
+  //         <div className="absolute top-[85%]">
+  //           <Skeleton className="h-16 w-80 rounded-xl" />
+  //         </div>
+  //       </div>
+
+  //       {/* Right: form skeleton */}
+  //       <div className="bg-[#F5F5F5]/80 rounded-2xl p-8 col-span-2 gap-6 overflow-y-scroll custom-scrollbar">
+  //         {/* Name */}
+  //         <div className="mb-6">
+  //           <Skeleton className="h-6 w-28 mb-2" />
+  //           <Skeleton className="h-10 w-full rounded-lg" />
+  //         </div>
+
+  //         {/* Content */}
+  //         {/* <div className="mb-6">
+  //                       <Skeleton className="h-6 w-32 mb-2" />
+  //                       <Skeleton className="h-10 w-full rounded-lg" />
+  //                   </div> */}
+
+  //         {/* QR Colors */}
+  //         <div className="mb-6">
+  //           <Skeleton className="h-6 w-40 mb-3" />
+  //           <div className="flex gap-4">
+  //             <Skeleton className="h-20 w-40 rounded-lg" />
+  //             <Skeleton className="h-20 w-40 rounded-lg" />
+  //           </div>
+  //         </div>
+
+  //         {/* QR Style */}
+  //         <div className="mb-6">
+  //           <Skeleton className="h-6 w-28 mb-3" />
+  //           <div className="flex gap-4">
+  //             {[1, 2, 3, 4].map((i) => (
+  //               <Skeleton key={i} className="h-16 w-16 rounded-lg" />
+  //             ))}
+  //           </div>
+  //         </div>
+
+  //         {/* Edges */}
+  //         <div className="mb-6">
+  //           <Skeleton className="h-6 w-20 mb-3" />
+  //           <div className="flex gap-4">
+  //             {[1, 2, 3].map((i) => (
+  //               <Skeleton key={i} className="h-16 w-16 rounded-lg" />
+  //             ))}
+  //           </div>
+  //         </div>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
 
   return (

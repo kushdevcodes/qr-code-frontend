@@ -102,7 +102,7 @@ const QrCodeTab = () => {
                     ))}
                 </div>
                 {/* Header skeleton */}
-                <div className="flex flex-col justify-end items-end gap-3 mt-4 shrink-0">
+                <div className="flex flex-col justify-end items-center md:items-start gap-3 mt-4 shrink-0">
                     <Skeleton className="h-7 w-32 sm:h-7 sm:w-40 md:h-7 md:w-44 rounded-2xl" />
                 </div>
             </div>
@@ -221,7 +221,7 @@ const QrCodeTab = () => {
             </div>
 
             {filteredQrs.length > qrsPerPage && (
-                <div className="flex justify-end items-center gap-4 mt-4">
+                <div className="flex justify-center md:justify-start items-center gap-4 mt-4">
                     <button
                         disabled={currentPage === 1}
                         onClick={() => setCurrentPage((p) => p - 1)}
