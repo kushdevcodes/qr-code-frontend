@@ -1,10 +1,12 @@
 import BlogTab from "./tabs/BlogTab";
 import { useSearchParams } from "react-router-dom";
+import UsersTab from "./tabs/UsersTab";
+import SupportTab from "./tabs/SupportTab";
 
 const Main = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const tabParam = searchParams.get("tab") || "blogs";
-    const setActiveTab = (tab: "blogs" | "qr") => {
+    const setActiveTab = (tab: "blogs" | "users" | "support") => {
         setSearchParams({ tab });
     };
 
@@ -22,13 +24,23 @@ const Main = () => {
                 </div>
 
                 <div
-                    onClick={() => setActiveTab("qr")}
-                    className={`my-4 px-4 py-4 rounded-xl cursor-pointer font-semibold hover:bg-white text-lg transition-all duration-300 ${tabParam === "qr"
+                    onClick={() => setActiveTab("users")}
+                    className={`my-4 px-4 py-4 rounded-xl cursor-pointer font-semibold hover:bg-white text-lg transition-all duration-300 ${tabParam === "users"
                         ? "bg-white shadow-[0_0_20px_rgba(100,100,100,0.5)]"
                         : "bg-none"
                         }`}
                 >
-                        QR
+                        USERS
+                </div>
+
+                <div
+                    onClick={() => setActiveTab("support")}
+                    className={`my-4 px-4 py-4 rounded-xl cursor-pointer font-semibold hover:bg-white text-lg transition-all duration-300 ${tabParam === "support"
+                        ? "bg-white shadow-[0_0_20px_rgba(100,100,100,0.5)]"
+                        : "bg-none"
+                        }`}
+                >
+                        SUPPORT
                 </div>
             </div>
 
@@ -37,8 +49,11 @@ const Main = () => {
                 {tabParam === "blogs" && (
                     <BlogTab />
                 )}
-                {tabParam === "qr" && (
-                    <div className="text-xl font-medium text-[#141414]">This is the QR Section!</div>
+                {tabParam === "users" && (
+                    <UsersTab />
+                )}
+                {tabParam === "support" && (
+                    <SupportTab />
                 )}
             </div>
         </div>

@@ -47,12 +47,12 @@ const Main = () => {
 
             {/* Sidebar */}
             <div
-                className={`fixed top-0 left-0 h-full w-64 bg-[#F5F5F5] rounded-r-2xl p-4 shadow-lg transform transition-transform duration-300 z-50 md:static md:h-auto md:w-auto md:rounded-2xl md:p-4 md:shadow-none
+                className={`flex flex-col gap-4 fixed top-0 left-0 h-full w-64 bg-[#F5F5F5] rounded-r-2xl p-4 shadow-lg transform transition-transform duration-300 z-50 md:static md:h-auto md:w-auto md:rounded-2xl md:p-4 md:shadow-none
                 ${isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
             >
                 <div
                     onClick={() => setActiveTab("home")}
-                    className={`my-3 px-4 py-3 rounded-xl cursor-pointer font-semibold hover:bg-white text-base md:text-lg transition-all duration-300 ${tabParam === "home"
+                    className={`px-4 py-3 rounded-xl cursor-pointer font-semibold hover:bg-white text-base md:text-lg transition-all duration-300 ${tabParam === "home"
                             ? "bg-white shadow-[0_0_20px_rgba(100,100,100,0.5)]"
                             : "bg-none"
                         }`}
@@ -62,7 +62,7 @@ const Main = () => {
 
                 <div
                     onClick={() => setActiveTab("qr")}
-                    className={`my-3 px-4 py-3 rounded-xl cursor-pointer font-semibold hover:bg-white text-base md:text-lg transition-all duration-300 ${tabParam === "qr"
+                    className={`px-4 py-3 rounded-xl cursor-pointer font-semibold hover:bg-white text-base md:text-lg transition-all duration-300 ${tabParam === "qr"
                             ? "bg-white shadow-[0_0_20px_rgba(100,100,100,0.5)]"
                             : "bg-none"
                         }`}

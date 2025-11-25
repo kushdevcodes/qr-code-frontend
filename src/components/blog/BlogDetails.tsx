@@ -65,18 +65,20 @@ const BlogDetails: React.FC<BlogDetailsProps> = ({ slug }) => {
 
   return (
     <div className="flex flex-row gap-8">
-      <div className="mx-auto w-full md:w-2/3 p-4 md:p-8 bg-[#F5F5F5]/80 rounded-2xl mt-4 md:mt-8">
-        <h1 className="text-5xl font-extrabold mb-8 text-center justify-center">{blog.title}</h1>
-        <img src={blog.coverImageUrl} />
-        {blog.image && (
-          <img src={blog.image} alt="Cover" className="mb-6 rounded-lg" />
-        )}
-        <div
-          className="blog-content"
-          dangerouslySetInnerHTML={{ __html: parsedContent }}
-        />
+      <div className="flex justify-center mx-auto w-full p-4 md:p-8 bg-[#F5F5F5]/80 rounded-2xl mt-4 md:mt-8">
+        <div className="w-2/3">
+          <h1 className="text-5xl font-extrabold mb-8 text-center justify-center">{blog.title}</h1>
+          <img src={blog.coverImageUrl} />
+          {blog.image && (
+            <img src={blog.image} alt="Cover" className="mb-6 rounded-lg" />
+          )}
+          <div
+            className="blog-content"
+            dangerouslySetInnerHTML={{ __html: parsedContent }}
+          />
+        </div>
       </div>
-      <div className="mx-auto hidden md:flex flex-col w-1/3 p-8 bg-[#F5F5F5]/80 rounded-2xl mt-4 md:mt-8 max-h-[78vh]">
+      {/* <div className="mx-auto hidden md:flex flex-col w-1/3 p-8 bg-[#F5F5F5]/80 rounded-2xl mt-4 md:mt-8 max-h-[78vh]">
         <h2 className="text-4xl font-bold mb-4">Contents</h2>
         <ul className="space-y-2">
           {headings.map((heading, idx) => (
@@ -89,7 +91,7 @@ const BlogDetails: React.FC<BlogDetailsProps> = ({ slug }) => {
             </li>
           ))}
         </ul>
-      </div>
+      </div> */}
     </div>
   );
 };

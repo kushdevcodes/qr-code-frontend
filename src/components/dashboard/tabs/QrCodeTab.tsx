@@ -57,78 +57,32 @@ const QrCodeTab = () => {
     const startIndex = (currentPage - 1) * qrsPerPage;
     const paginatedQrs = filteredQrs.slice(startIndex, startIndex + qrsPerPage);
 
-    // if (authLoading || loading) {
-    //     return (
-    //         <div className="w-full h-full flex flex-col">
-    //             {/* Header skeleton */}
-    //             <div className="flex justify-between items-center mb-4 shrink-0">
-    //                 <div className="flex items-center gap-2">
-    //                     <Skeleton className="h-10 w-64 rounded-xl" />
-    //                 </div>
-    //                 <Skeleton className="h-12 w-40 rounded-2xl" />
-    //             </div>
-
-    //             {/* QR list skeleton */}
-    //             <div className="overflow-y-auto pr-3 space-y-4 grow mt-2 custom-scrollbar">
-    //                 {[1, 2, 3].map((i) => (
-    //                     <div
-    //                         key={i}
-    //                         className="bg-white rounded-xl shadow px-6 py-4 flex justify-between items-center relative"
-    //                     >
-    //                         {/* QR preview + text */}
-    //                         <div className="flex flex-row gap-4">
-    //                             <Skeleton className="h-24 w-24 rounded-md" />
-    //                             <div className="flex flex-col gap-2 mt-2">
-    //                                 <Skeleton className="h-6 w-40" />
-    //                                 <Skeleton className="h-4 w-60" />
-    //                                 <Skeleton className="h-3 w-24" />
-    //                             </div>
-    //                         </div>
-
-    //                         {/* Scan count box */}
-    //                         <div className="absolute middle-0 right-50 rounded-lg border-2 border-gray-200 px-5 py-7">
-    //                             <Skeleton className="h-6 w-10 mb-2" />
-    //                             <Skeleton className="h-3 w-12" />
-    //                         </div>
-
-    //                         {/* Right-side buttons */}
-    //                         <div className="flex items-end mb-4 gap-8 flex-col">
-    //                             <Skeleton className="h-8 w-40 rounded-lg" />
-    //                             <Skeleton className="h-10 w-40 rounded-xl" />
-    //                         </div>
-    //                     </div>
-    //                 ))}
-    //             </div>
-    //         </div>
-    //     );
-    // }
-
     if (authLoading || loading) {
         return (
             <div className="w-full h-full flex flex-col">
                 {/* Header skeleton */}
                 <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-3 mb-4 shrink-0">
                     <div className="flex items-center gap-2 w-full md:w-auto">
-                        <Skeleton className="h-8 w-full sm:h-10 md:h-10 md:w-64 rounded-xl" />
+                        <Skeleton className="h-8 w-full sm:h-10 md:h-10 md:w-64 rounded-2xl" />
                     </div>
                     <Skeleton className="h-10 w-full sm:h-12 md:h-12 md:w-44 rounded-2xl" />
                 </div>
 
                 {/* QR list skeleton */}
-                <div className="overflow-y-auto pr-3 space-y-4 grow mt-2 custom-scrollbar">
+                <div className="overflow-y-auto md:pr-3 space-y-4 grow mt-2 custom-scrollbar">
                     {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => (
                         <div
                             key={i}
-                            className="bg-white rounded-xl shadow px-4 sm:px-6 py-4 flex flex-row justify-between items-center relative gap-4"
+                            className="bg-white rounded-xl shadow px-4 sm:px-6 py-4 flex flex-row justify-between items-center relative gap-0 md:gap-4"
                         >
                             {/* QR preview + text */}
                             <div className="flex flex-row gap-4 w-full sm:w-auto">
                                 <Skeleton className="h-20 w-20 sm:h-24 sm:w-24 rounded-md" />
-                                <div className="flex flex-col gap-2 mt-1 w-full sm:w-auto">
-                                    <Skeleton className="h-4 sm:h-6 w-28 sm:w-40" />
-                                    <Skeleton className="h-3 sm:h-4 w-40 sm:w-60" />
-                                    <Skeleton className="h-2 sm:h-3 w-16 sm:w-24" />
-                                </div>
+                                        <div className="flex flex-col gap-2 mt-1 w-full sm:w-auto">
+                                            <Skeleton className="hidden md:flex h-4 sm:h-6 w-28 sm:w-40" />
+                                            <Skeleton className="h-4 sm:h-4 w-16 md:w-40 sm:w-60" />
+                                            <Skeleton className="h-2 sm:h-3 w-16 sm:w-24" />
+                                        </div>
                             </div>
 
                             <div className="flex flex-row gap-4">
@@ -139,9 +93,9 @@ const QrCodeTab = () => {
                                 </div>
 
                                 {/* Right-side buttons */}
-                                <div className="flex flex-col items-end gap-3 w-full sm:w-auto">
+                                <div className="flex flex-col items-end gap-2 md:gap-3 w-full sm:w-auto">
                                     <Skeleton className="hidden md:flex h-7 w-28 sm:h-8 sm:w-40 rounded-lg" />
-                                    <Skeleton className="h-8 w-28 mt-10 md:mt-0 sm:h-10 sm:w-40 rounded-xl" />
+                                    <Skeleton className="h-8 sm:h-10 w-24 mt-10 md:mt-0 sm:w-40 rounded-xl" />
                                 </div>
                             </div>
                         </div>
@@ -149,7 +103,7 @@ const QrCodeTab = () => {
                 </div>
                 {/* Header skeleton */}
                 <div className="flex flex-col justify-end items-end gap-3 mt-4 shrink-0">
-                    <Skeleton className="h-7 w-44 sm:h-7 sm:w-40 md:h-7 md:w-44 rounded-2xl" />
+                    <Skeleton className="h-7 w-32 sm:h-7 sm:w-40 md:h-7 md:w-44 rounded-2xl" />
                 </div>
             </div>
         );

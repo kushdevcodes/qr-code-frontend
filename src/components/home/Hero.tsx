@@ -76,21 +76,21 @@ const Hero = () => {
   const qrValue = useMemo<any>(() => {
     switch (selectedType) {
       case "URL":
-        return inputValue ? inputValue : "https://onlyqrs.com";
+        return inputValue ? inputValue : "https://qrsonly.com";
       case "TEXT":
-        return inputValue ? inputValue : "https://onlyqrs.com";
+        return inputValue ? inputValue : "https://qrsonly.com";
       case "E-MAIL":
         return `mailto:${emailData.to}?subject=${emailData.subject}&body=${emailData.body}`;
       case "SMS":
         return `SMSTO:${smsData.number}:${smsData.message}`;
       case "UPI":
-        return "https://onlyqrs.com";
+        return "https://qrsonly.com";
       case "PDF":
-        return "https://onlyqrs.com";
+        return "https://qrsonly.com";
       case "MP3":
-        return "https://onlyqrs.com";
+        return "https://qrsonly.com";
       case "IMAGES":
-        return "https://onlyqrs.com";
+        return "https://qrsonly.com";
       default:
         return "https://qrsonly.com";
     }
@@ -204,7 +204,10 @@ const Hero = () => {
                 </div>
                 <div className='flex items-center gap-2'>
                   <button
-                    onClick={() => setIsTrackingEnabled(!isTrackingEnabled)}
+                    onClick={() => {
+                      setIsTrackingEnabled(!isTrackingEnabled)
+                      setShowModal3(true)
+                    }}
                     className={`relative w-14 h-8 flex items-center rounded-full transition-colors duration-300 
                     ${isTrackingEnabled ? "bg-blue-500" : "bg-gray-400"}`}
                   >
@@ -253,7 +256,10 @@ const Hero = () => {
                 </div>
                 <div className='flex items-center gap-2'>
                   <button
-                    onClick={() => setIsTrackingEnabled(!isTrackingEnabled)}
+                    onClick={() => {
+                      setIsTrackingEnabled(!isTrackingEnabled)
+                      setShowModal3(true)
+                    }}
                     className={`relative w-14 h-8 flex items-center rounded-full transition-colors duration-300 
                     ${isTrackingEnabled ? "bg-blue-500" : "bg-gray-400"}`}
                   >
@@ -296,7 +302,10 @@ const Hero = () => {
                 </div>
                 <div className='flex items-center gap-2'>
                   <button
-                    onClick={() => setIsTrackingEnabled(!isTrackingEnabled)}
+                    onClick={() => {
+                      setIsTrackingEnabled(!isTrackingEnabled)
+                      setShowModal3(true)
+                    }}
                     className={`relative w-14 h-8 flex items-center rounded-full transition-colors duration-300 
                     ${isTrackingEnabled ? "bg-blue-500" : "bg-gray-400"}`}
                   >
@@ -315,21 +324,20 @@ const Hero = () => {
           {selectedType == "PDF" && (
             <div className='flex flex-col justify-between h-full pt-16'>
               <div className='h-full'>
-                {/* <div className="flex flex-col gap-4 ">
-                  <input
-                    type="tel"
-                    placeholder="Phone Number"
-                    onChange={(e) => handleSmsChange(e, 'number')}
-                    className="p-2 rounded-xl text-xl outline-none"
-                  />
-                  <textarea
-                    placeholder="Message"
-                    onChange={(e) => handleSmsChange(e, 'message')}
-                    className="p-2 rounded-xl text-xl outline-none h-36"
-                  />
-                </div> */}
+                <div className='text-xl text-gray-600 p-2'>
+                  PDF QR Code
+                </div>
+                <div className='text-lg text-gray-400 p-2 mt-4'>
+                  Display books, catalogs or any other type of PDF
+                </div>
+                <button
+                  onClick={() => navigate("/register")}
+                  className='border-2 border-blue-600 p-2 m-2 rounded-lg text-blue-600 font-bold mt-20 cursor-pointer hover:shadow-[0_0_20px_rgba(100,100,100,0.5)]'
+                >
+                  SIGN UP TO UNLOCK
+                </button>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between mt-10">
                 <div
                   // onClick={uploadFile}
                   className="flex items-center space-x-2 cursor-pointer text-blue-600 hover:text-blue-800 transition-colors"
@@ -339,7 +347,10 @@ const Hero = () => {
                 </div>
                 <div className='flex items-center gap-2'>
                   <button
-                    onClick={() => setIsTrackingEnabled(!isTrackingEnabled)}
+                    onClick={() => {
+                      setIsTrackingEnabled(!isTrackingEnabled)
+                      setShowModal3(true)
+                    }}
                     className={`relative w-14 h-8 flex items-center rounded-full transition-colors duration-300 
                     ${isTrackingEnabled ? "bg-blue-500" : "bg-gray-400"}`}
                   >
@@ -358,21 +369,22 @@ const Hero = () => {
           {selectedType == "MP3" && (
             <div className='flex flex-col justify-between h-full pt-16'>
               <div className='h-full'>
-                {/* <div className="flex flex-col gap-4 ">
-                  <input
-                    type="tel"
-                    placeholder="Phone Number"
-                    onChange={(e) => handleSmsChange(e, 'number')}
-                    className="p-2 rounded-xl text-xl outline-none"
-                  />
-                  <textarea
-                    placeholder="Message"
-                    onChange={(e) => handleSmsChange(e, 'message')}
-                    className="p-2 rounded-xl text-xl outline-none h-36"
-                  />
-                </div> */}
+                <div className='h-full'>
+                  <div className='text-xl text-gray-600 p-2'>
+                    MP3 QR Code
+                  </div>
+                  <div className='text-lg text-gray-400 p-2 mt-4'>
+                    Share music, podcasts or any other type of MP3
+                  </div>
+                  <button
+                    onClick={() => navigate("/register")}
+                    className='border-2 border-blue-600 p-2 m-2 rounded-lg text-blue-600 font-bold mt-20 cursor-pointer hover:shadow-[0_0_20px_rgba(100,100,100,0.5)]'
+                  >
+                    SIGN UP TO UNLOCK
+                  </button>
+                </div>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between mt-10">
                 <div
                   // onClick={uploadFile}
                   className="flex items-center space-x-2 cursor-pointer text-blue-600 hover:text-blue-800 transition-colors"
@@ -382,7 +394,10 @@ const Hero = () => {
                 </div>
                 <div className='flex items-center gap-2'>
                   <button
-                    onClick={() => setIsTrackingEnabled(!isTrackingEnabled)}
+                    onClick={() => {
+                      setIsTrackingEnabled(!isTrackingEnabled)
+                      setShowModal3(true)
+                    }}
                     className={`relative w-14 h-8 flex items-center rounded-full transition-colors duration-300 
                     ${isTrackingEnabled ? "bg-blue-500" : "bg-gray-400"}`}
                   >
@@ -401,21 +416,22 @@ const Hero = () => {
           {selectedType == "IMAGES" && (
             <div className='flex flex-col justify-between h-full pt-16'>
               <div className='h-full'>
-                {/* <div className="flex flex-col gap-4 ">
-                  <input
-                    type="tel"
-                    placeholder="Phone Number"
-                    onChange={(e) => handleSmsChange(e, 'number')}
-                    className="p-2 rounded-xl text-xl outline-none"
-                  />
-                  <textarea
-                    placeholder="Message"
-                    onChange={(e) => handleSmsChange(e, 'message')}
-                    className="p-2 rounded-xl text-xl outline-none h-36"
-                  />
-                </div> */}
+                <div className='h-full'>
+                  <div className='text-xl text-gray-600 p-2'>
+                    IMAGE QR Code
+                  </div>
+                  <div className='text-lg text-gray-400 p-2 mt-4'>
+                    Display photos, albums or any other type of Image
+                  </div>
+                  <button
+                    onClick={() => navigate("/register")}
+                    className='border-2 border-blue-600 p-2 m-2 rounded-lg text-blue-600 font-bold mt-20 cursor-pointer hover:shadow-[0_0_20px_rgba(100,100,100,0.5)]'
+                  >
+                    SIGN UP TO UNLOCK
+                  </button>
+                </div>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between mt-10">
                 <div
                   // onClick={uploadFile}
                   className="flex items-center space-x-2 cursor-pointer text-blue-600 hover:text-blue-800 transition-colors"
@@ -425,7 +441,10 @@ const Hero = () => {
                 </div>
                 <div className='flex items-center gap-2'>
                   <button
-                    onClick={() => setIsTrackingEnabled(!isTrackingEnabled)}
+                    onClick={() => {
+                      setIsTrackingEnabled(!isTrackingEnabled)
+                      setShowModal3(true)
+                    }}
                     className={`relative w-14 h-8 flex items-center rounded-full transition-colors duration-300 
                     ${isTrackingEnabled ? "bg-blue-500" : "bg-gray-400"}`}
                   >
@@ -444,21 +463,22 @@ const Hero = () => {
           {selectedType == "UPI" && (
             <div className='flex flex-col justify-between h-full pt-16'>
               <div className='h-full'>
-                {/* <div className="flex flex-col gap-4 ">
-                  <input
-                    type="tel"
-                    placeholder="Phone Number"
-                    onChange={(e) => handleSmsChange(e, 'number')}
-                    className="p-2 rounded-xl text-xl outline-none"
-                  />
-                  <textarea
-                    placeholder="Message"
-                    onChange={(e) => handleSmsChange(e, 'message')}
-                    className="p-2 rounded-xl text-xl outline-none h-36"
-                  />
-                </div> */}
+                <div className='h-full'>
+                <div className='text-xl text-gray-600 p-2'>
+                  UPI QR Code
+                </div>
+                <div className='text-lg text-gray-400 p-2 mt-4'>
+                  Receive UPI payments easily
+                </div>
+                <button 
+                  onClick={() => navigate("/register")}
+                  className='border-2 border-blue-600 p-2 m-2 rounded-lg text-blue-600 font-bold mt-20 cursor-pointer hover:shadow-[0_0_20px_rgba(100,100,100,0.5)]'
+                >
+                  SIGN UP TO UNLOCK
+                </button>
               </div>
-              <div className="flex items-center justify-between">
+              </div>
+              <div className="flex items-center justify-between mt-10">
                 <div
                   // onClick={uploadFile}
                   className="flex items-center space-x-2 cursor-pointer text-blue-600 hover:text-blue-800 transition-colors"
@@ -468,7 +488,10 @@ const Hero = () => {
                 </div>
                 <div className='flex items-center gap-2'>
                   <button
-                    onClick={() => setIsTrackingEnabled(!isTrackingEnabled)}
+                    onClick={() => {
+                      setIsTrackingEnabled(!isTrackingEnabled)
+                      setShowModal3(true)
+                    }}
                     className={`relative w-14 h-8 flex items-center rounded-full transition-colors duration-300 
                     ${isTrackingEnabled ? "bg-blue-500" : "bg-gray-400"}`}
                   >
@@ -524,7 +547,7 @@ const Hero = () => {
         {!hasDownloaded ? (
           <button
             onClick={() => handleDownload("png")}
-            className={`absolute z-20 bottom-4 md:bottom-8 w-5/6 flex items-center justify-center bg-[#FFFFFF] font-bold text-2xl md:text-3xl lg:text-4xl xl:text-5xl px-1 py-3 shadow-[0_0_20px_rgba(100,100,100,0.5)] rounded-xl cursor-pointer ${qrValue ? "text-[#036AFF]" : "text-gray-500"}`}
+            className={`absolute z-20 bottom-4 md:bottom-8 w-7/ flex items-center justify-center bg-[#FFFFFF] font-bold text-2xl md:text-3xl lg:text-4xl xl:text-5xl px-1 py-3 shadow-[0_0_20px_rgba(100,100,100,0.5)] rounded-xl cursor-pointer ${qrValue ? "text-[#036AFF]" : "text-gray-500"}`}
             disabled={!qrValue}
           >
             DOWNLOAD PNG

@@ -68,76 +68,86 @@ const BlogsListPage = () => {
 
   return (
     <div className="w-full mt-4 md:mt-8">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-8">
         {/* Left Panel - All Blogs */}
-        <div className="md:col-span-4 lg:col-span-3 bg-[#F5F5F5]/80 p-4 md:p-8 rounded-2xl transition-all">
-          {loading ? (
-            renderSkeletonGrid()
-          ) : currentBlogs.length === 0 ? (
-            <p>No blogs found</p>
-          ) : (
-            <>
-              {/* Blog Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                {currentBlogs.map((blog) => (
-                  <div
-                    key={blog._id}
-                    className="bg-white rounded-2xl shadow hover:shadow-lg transition-all cursor-pointer border-2 border-gray-300 hover:border-blue-600"
-                    onClick={() => navigate(`/blog/${blog.slug}`)}
-                  >
-                    <img
-                      src={blog.coverImageUrl}
-                      alt={blog.title}
-                      className="w-full h-44 object-cover rounded-t-2xl"
-                    />
-                    <div className="p-4 flex flex-col justify-between h-48">
-                      <div>
-                        <h3 className="text-xl font-semibold mb-2 line-clamp-2">
-                          {blog.title}
-                        </h3>
-                        <p className="text-gray-600 text-sm line-clamp-3">
-                          {blog.description}
-                        </p>
+        <div className="md:col-span-4 lg:col-span-3 gap-8">
+          <div className="bg-[#F5F5F5]/80 rounded-2xl p-4 md:p-8 ">
+            <div className="text-5xl font-bold text-gray-800">
+              Blog
+            </div>
+            <div className="text-lg font-medium text-gray-800 mt-4">
+              Unlock smarter QR Code usage with up-to-date tips, tricks, and industry news.
+            </div>
+          </div>
+
+          <div className="bg-[#F5F5F5]/80 p-4 md:p-8 rounded-2xl transition-all mt-4 md:mt-8">
+            {loading ? (
+              renderSkeletonGrid()
+            ) : currentBlogs.length === 0 ? (
+              <p>No blogs found</p>
+            ) : (
+              <>
+                {/* Blog Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {currentBlogs.map((blog) => (
+                    <div
+                      key={blog._id}
+                      className="bg-white rounded-2xl shadow hover:shadow-lg transition-all cursor-pointer border-2 border-gray-300 hover:border-blue-600"
+                      onClick={() => navigate(`/blog/${blog.slug}`)}
+                    >
+                      <img
+                        src={blog.coverImageUrl}
+                        alt={blog.title}
+                        className="w-full h-44 object-cover rounded-t-2xl"
+                      />
+                      <div className="p-4 flex flex-col justify-between h-48">
+                        <div>
+                          <h3 className="text-xl font-semibold mb-2 line-clamp-2">
+                            {blog.title}
+                          </h3>
+                          <p className="text-gray-600 text-sm line-clamp-3">
+                            {blog.description}
+                          </p>
+                        </div>
+                        <button className="flex items-start text-blue-600 font-medium mt-3">
+                          <span>Read More</span>
+                        </button>
                       </div>
-                      <button className="flex items-start text-blue-600 font-medium mt-3">
-                        <span>Read More</span>
-                      </button>
                     </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Pagination Controls */}
-              {totalPages > 1 && (
-                <div className="flex justify-end items-center gap-4 mt-8">
-                  <button
-                    onClick={goToPreviousPage}
-                    disabled={currentPage === 1}
-                    className="p-1 rounded-full border bg-white shadow disabled:opacity-50"
-                  >
-                    <ArrowLeft className="size-4" />
-                  </button>
-
-                  <span className="text-sm text-gray-600">
-                    Page {currentPage} of {totalPages}
-                  </span>
-
-                  <button
-                    onClick={goToNextPage}
-                    disabled={currentPage === totalPages}
-                    className="p-1 rounded-full border bg-white shadow disabled:opacity-50"
-                  >
-                    <ArrowRight className="size-4" />
-                  </button>
+                  ))}
                 </div>
-              )}
-            </>
-          )}
-        </div>
 
+                {/* Pagination Controls */}
+                {totalPages > 1 && (
+                  <div className="flex justify-end items-center gap-4 mt-8">
+                    <button
+                      onClick={goToPreviousPage}
+                      disabled={currentPage === 1}
+                      className="p-1 rounded-full border bg-white shadow disabled:opacity-50"
+                    >
+                      <ArrowLeft className="size-4" />
+                    </button>
+
+                    <span className="text-sm text-gray-600">
+                      Page {currentPage} of {totalPages}
+                    </span>
+
+                    <button
+                      onClick={goToNextPage}
+                      disabled={currentPage === totalPages}
+                      className="p-1 rounded-full border bg-white shadow disabled:opacity-50"
+                    >
+                      <ArrowRight className="size-4" />
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        </div>
         {/* Right Panel - Popular Posts */}
         <div className="hidden lg:flex flex-col bg-[#F5F5F5]/80 p-8 rounded-2xl max-h-screen">
-          <h2 className="text-3xl font-bold mb-4">Popular Posts</h2>
+          <h2 className="text-3xl font-bold mb-4 text-gray-800">Popular Posts</h2>
 
           {loading ? (
             <ul className="space-y-4 mt-3">
