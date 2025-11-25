@@ -52,13 +52,13 @@ const Navbar = () => {
   return (
     <nav className="w-full bg-[#F5F5F5]/80 px-6 py-4 flex justify-between items-center z-50 rounded-2xl relative">
       {/* Logo */}
-      <div
+      <button
         className="text-2xl font-bold text-gray-900 cursor-pointer flex items-center gap-3"
         onClick={() => navigate("/")}
       >
-        <img src="/main-logo.png" alt="logo" className="w-7 h-7 object-contain" />
+        <img src="/main-logo-small.png" alt="logo" className="w-7 h-7 object-contain" />
         <span>QR'S ONLY</span>
-      </div>
+      </button>
 
       {/* Desktop Menu */}
       <div className="hidden md:flex space-x-4 items-center relative">
@@ -160,17 +160,17 @@ const Navbar = () => {
           className="fixed inset-0 bg-gradient-to-r from-blue-200 to-pink-200 z-50 flex flex-col space-y-6 transition-all duration-300 px-4"
         >
           <div className="mt-4 mb-4 bg-[#F5F5F5]/80 px-6 py-4.5 flex justify-between items-center rounded-2xl">
-            <div
+            <button
               className="text-2xl font-bold text-gray-800 cursor-pointer flex items-center gap-3"
               onClick={() => navigate("/")}
             >
               <img
-                src="/main-logo.png"
+                src="/main-logo-small.png"
                 alt="logo"
                 className="w-7 h-7 object-contain"
               />
               <span>QR'S ONLY</span>
-            </div>
+            </button>
           </div>
 
           <button
