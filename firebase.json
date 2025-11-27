@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "qrsonly",
     "public": "dist",
     "ignore": [
       "firebase.json",
