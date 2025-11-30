@@ -22,15 +22,17 @@ import Account from './pages/protected/account/Account';
 import TermsAndConditions from './pages/public/termsAndConditions/TermsAndConditions';
 import CancellationAndRefundPolicy from './pages/public/cancellationAndRefundPolicy.tsx/CancellationAndRefundPolicy';
 import ShippingAndDeliveryPolicy from './pages/public/shippingAndDeliveryPolicy/ShippingAndDeliveryPolicy';
+import ContactUs from './pages/public/contactUs/ContactUs';
 
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/termsandconditions" element={<TermsAndConditions />} />
-        <Route path="/cancellationandrefundpolicy" element={<CancellationAndRefundPolicy />} />
-        <Route path="/shippinganddeliverypolicy" element={<ShippingAndDeliveryPolicy />} />
+        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+        <Route path="/cancellation-and-refundpolicy" element={<CancellationAndRefundPolicy />} />
+        <Route path="/shipping-and-delivery-policy" element={<ShippingAndDeliveryPolicy />} />
+        <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/verify-otp" element={<VerifyOtp />} />
