@@ -12,7 +12,7 @@ const ChatbotWidget = () => {
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-2 right-2 md:bottom-4 md:right-4 bg-blue-600 p-4 rounded-full border-2 border-gray-300 hover:shadow-[0_0_20px_rgba(100,100,100,0.5)] cursor-pointer"
+          className="fixed bottom-2 right-2 md:bottom-4 md:right-4 bg-blue-600 p-4 rounded-full hover:shadow-[0_0_20px_rgba(100,100,100,0.5)] cursor-pointer"
         >
           {/* <img src="/main-logo.png" alt="logo" className="w-10 h-10 object-contain" /> */}
           <MessageSquare className="size-7 text-white" strokeWidth={3} />

@@ -19,12 +19,18 @@ import QrCodeDetails from './pages/protected/qrcodes/details/QrCodeDetails';
 import EditQrCode from './pages/protected/qrcodes/edit/EditQrCode';
 import QrPage from './pages/public/qrPage/QrPage';
 import Account from './pages/protected/account/Account';
+import TermsAndConditions from './pages/public/termsAndConditions/TermsAndConditions';
+import CancellationAndRefundPolicy from './pages/public/cancellationAndRefundPolicy.tsx/CancellationAndRefundPolicy';
+import ShippingAndDeliveryPolicy from './pages/public/shippingAndDeliveryPolicy/ShippingAndDeliveryPolicy';
 
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/termsandconditions" element={<TermsAndConditions />} />
+        <Route path="/cancellationandrefundpolicy" element={<CancellationAndRefundPolicy />} />
+        <Route path="/shippinganddeliverypolicy" element={<ShippingAndDeliveryPolicy />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/verify-otp" element={<VerifyOtp />} />
