@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Disallow private areas
+Disallow: /dashboard
+Disallow: /account
+Disallow: /admin
+Disallow: /qrcodes
+Disallow: /blog/create
+Disallow: /blog/edit
+Disallow: /qrcodes/create
+Disallow: /qrcodes/edit
+Disallow: /qrcodes/details
+
+Sitemap: https://qrsonly.com/sitemap.xml

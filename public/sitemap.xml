@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  
+  <!-- Static Public Pages -->
+  <url><loc>https://qrsonly.com/</loc></url>
+  <url><loc>https://qrsonly.com/pricing</loc></url>
+  <url><loc>https://qrsonly.com/contact-us</loc></url>
+  <url><loc>https://qrsonly.com/terms-and-conditions</loc></url>
+  <url><loc>https://qrsonly.com/cancellation-and-refundpolicy</loc></url>
+  <url><loc>https://qrsonly.com/shipping-and-delivery-policy</loc></url>
+  <url><loc>https://qrsonly.com/blog</loc></url>
+
+  <!-- Public QR Redirect Pages -->
+  <url><loc>https://qrsonly.com/qr/</loc></url>
+  <url><loc>https://qrsonly.com/page/</loc></url>
+
+  <!-- Dynamic blog URLs will be added by generate-sitemap.js -->
+</urlset>
