@@ -67,7 +67,7 @@ const HowItWorks = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5]/80 mt-4 md:mt-8 p-4 md:p-8 rounded-2xl">
+    <div className="bg-[#F5F5F5]/80 mt-4 md:mt-8 p-4 md:p-8 rounded-2xl">
       <h1 className="text-3xl md:text-4xl font-extrabold text-center text-gray-800 mb-12">
         Create your QR Code in 3 Steps
       </h1>
