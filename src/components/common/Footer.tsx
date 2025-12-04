@@ -4,7 +4,7 @@ const Footer = () => {
   const navigate = useNavigate();
 
   return (
-    <footer className="bg-[#F5F5F5]/80 mt-4 md:mt-8 rounded-2xl p-8">
+    <footer className="bg-[#F5F5F5]/80 mt-4 md:mt-8 rounded-2xl p-6 md:p-8">
       <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
         <div className="col-span-2 md:col-span-2">
           <div
@@ -31,7 +31,7 @@ const Footer = () => {
             <li className="hover:text-black cursor-pointer">Static QR Code</li>
             <li className="hover:text-black cursor-pointer">Dynamic QR Codes</li>
             <li className="hover:text-black cursor-pointer">Features</li>
-            <li className="hover:text-black cursor-pointer">Pricing</li>
+            <li className="hover:text-black cursor-pointer" onClick={() => navigate("/pricing")}>Pricing</li>
           </ul>
         </div>
 
@@ -48,8 +48,8 @@ const Footer = () => {
         <div>
           <h3 className="text-lg font-semibold text-gray-900 mb-3">Support</h3>
           <ul className="space-y-2 text-gray-700 text-sm">
-            <li className="hover:text-black cursor-pointer">Help Center</li>
-            <li className="hover:text-black cursor-pointer">Blog</li>
+            <li className="hover:text-black cursor-pointer" onClick={() => navigate("/contact-us")}>Contact Us</li>
+            <li className="hover:text-black cursor-pointer" onClick={() => navigate("/blog")}>Blog</li>
             <li className="hover:text-black cursor-pointer">Guides</li>
           </ul>
         </div>

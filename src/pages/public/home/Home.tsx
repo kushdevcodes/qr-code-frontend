@@ -15,13 +15,26 @@ const Home = () => {
     <div className="bg-gradient-to-r from-blue-200 to-pink-200 p-4 md:p-8 min-h-screen w-full custom-scrollbar">
       <Helmet>
         <title>QR Code Generator: Create Free QR Code | QR's Only</title>
-        <meta name="description" content="Create your QR Codes for Free" />
+        <meta name="description" content="Create your QR Codes for Free, track performance, customize colors, logos, and generate static or dynamic QR codes instantly." />
+        <meta name="keywords" content="QR code generator, free QR code, dynamic QR code, QR tracking, custom QR codes, QR code maker" />
+
+        <link rel="canonical" href="https://qrsonly.com/" />
+        <meta property="og:title" content="Free QR Code Generator | QR's Only" />
+        <meta property="og:description" content="Generate free QR codes instantly — dynamic, trackable, customizable. Perfect for business, marketing, restaurants, events." />
+        <meta property="og:url" content="https://qrsonly.com/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://qrsonly.com/main-logo-small.png" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Free QR Code Generator | QR's Only" />
+        <meta name="twitter:description" content="Create custom and trackable QR codes for free." />
+        <meta name="twitter:image" content="https://qrsonly.com/main-logo-small.png" />
       </Helmet>
       <Navbar />
       <Hero />
       <HowItWorks />
       <UnlockMoreFeatuers />
-      <Features /> 
+      <Features />
       <TypesOfQrCodes />
       <ReadyToGetStarted />
       <FAQs />

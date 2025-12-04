@@ -201,7 +201,7 @@ const HomeTab = () => {
             recentQrs.map((qr) => (
               <div key={qr._id} className="bg-white rounded-xl shadow px-4 sm:px-6 py-2 md:py-2.5 relative">
                 <div className="flex flex-row my-2">
-                  <div className="border self-center sm:self-auto">
+                  <div className="border border-gray-300 self-center sm:self-auto">
                     <CustomQRCode
                       data={qr.isDynamic ? `${window.location.origin}/qr/${qr.shortCode}` : qr.content}
                       size={100}

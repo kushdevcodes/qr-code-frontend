@@ -4,7 +4,7 @@ const UnlockMoreFeatuers = () => {
     const navigate = useNavigate();
 
     return (
-        <div className="bg-[#F5F5F5]/80 mt-4 md:mt-8 rounded-2xl p-8">
+        <div className="bg-[#F5F5F5]/80 mt-4 md:mt-8 rounded-2xl p-6 md:p-8">
             <div className="flex items-center justify-center font-bold text-3xl md:text-4xl text-gray-800">
                 Want more featues from your QR?
             </div>
