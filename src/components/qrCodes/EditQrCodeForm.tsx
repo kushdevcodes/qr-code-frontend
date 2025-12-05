@@ -329,68 +329,6 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
     );
   }
 
-
-  // if (loading || error) {
-  //   return (
-  //     <div className="grid grid-cols-3 h-[78vh] gap-8 mt-8">
-  //       {/* Left: iPhone preview skeleton */}
-  //       <div className="flex justify-center bg-[#F5F5F5]/80 rounded-2xl relative">
-  //         <Skeleton className="h-[calc(100vh-300px)] w-[200px] mt-32 rounded-xl" />
-
-
-  //         <div className="absolute top-[85%]">
-  //           <Skeleton className="h-16 w-80 rounded-xl" />
-  //         </div>
-  //       </div>
-
-  //       {/* Right: form skeleton */}
-  //       <div className="bg-[#F5F5F5]/80 rounded-2xl p-8 col-span-2 gap-6 overflow-y-scroll custom-scrollbar">
-  //         {/* Name */}
-  //         <div className="mb-6">
-  //           <Skeleton className="h-6 w-28 mb-2" />
-  //           <Skeleton className="h-10 w-full rounded-lg" />
-  //         </div>
-
-  //         {/* Content */}
-  //         {/* <div className="mb-6">
-  //                       <Skeleton className="h-6 w-32 mb-2" />
-  //                       <Skeleton className="h-10 w-full rounded-lg" />
-  //                   </div> */}
-
-  //         {/* QR Colors */}
-  //         <div className="mb-6">
-  //           <Skeleton className="h-6 w-40 mb-3" />
-  //           <div className="flex gap-4">
-  //             <Skeleton className="h-20 w-40 rounded-lg" />
-  //             <Skeleton className="h-20 w-40 rounded-lg" />
-  //           </div>
-  //         </div>
-
-  //         {/* QR Style */}
-  //         <div className="mb-6">
-  //           <Skeleton className="h-6 w-28 mb-3" />
-  //           <div className="flex gap-4">
-  //             {[1, 2, 3, 4].map((i) => (
-  //               <Skeleton key={i} className="h-16 w-16 rounded-lg" />
-  //             ))}
-  //           </div>
-  //         </div>
-
-  //         {/* Edges */}
-  //         <div className="mb-6">
-  //           <Skeleton className="h-6 w-20 mb-3" />
-  //           <div className="flex gap-4">
-  //             {[1, 2, 3].map((i) => (
-  //               <Skeleton key={i} className="h-16 w-16 rounded-lg" />
-  //             ))}
-  //           </div>
-  //         </div>
-  //       </div>
-  //     </div>
-  //   );
-  // }
-
-
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 md:h-[78vh] gap-4 md:gap-8 mt-4 md:mt-8">
       <div className="flex items-center justify-center col-span-1 bg-[#F5F5F5]/80 rounded-2xl relative">
@@ -464,7 +402,8 @@ const EditQrCodeForm: React.FC<EditQrCodeFormProps> = ({ id }) => {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-400 transition shadow-sm placeholder-gray-400"
+                    placeholder="Qr Name"
+                    className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-gray-800 focus:outline-none focus:ring-none transition"
                   />
                 </div>
 
