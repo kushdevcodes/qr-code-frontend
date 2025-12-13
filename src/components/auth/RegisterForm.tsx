@@ -61,7 +61,7 @@ const RegisterForm = () => {
           theme: "outline",
           size: "large",
           shape: "pill",
-          width: "400",
+          width: "300",
           text: "continue_with",
           logo_alignment: "center",
         }
@@ -141,7 +141,7 @@ const RegisterForm = () => {
       <div className="bg-[#F5F5F5]/80 w-full sm:w-4/6 md:w-3/6 lg:w-2/6 rounded-2xl px-4 md:px-8 pt-4 md:pt-8 pb-4 flex flex-col justify-between">
 
         <div className='flex items-center justify-center'>
-          <div id="googleRegisterBtn"></div>
+          <div id="googleRegisterBtn" className='flex w-full items-center justify-center' style={{ minHeight: '44px' }}></div>
         </div>
 
         <div className="relative flex items-center justify-center my-6">
