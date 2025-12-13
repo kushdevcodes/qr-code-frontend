@@ -29,7 +29,7 @@ const LoginForm = () => {
           theme: "outline",
           size: "large",
           shape: "pill",
-          width: "100%",
+          // width: "500",
           text: "continue_with",
           logo_alignment: "center",
         }
@@ -116,7 +116,7 @@ const LoginForm = () => {
       <div className="bg-[#F5F5F5]/80 w-full sm:w-4/6 md:w-3/6 lg:w-2/6 rounded-2xl px-4 md:px-8 pt-4 md:pt-8 pb-4 flex flex-col justify-between">
 
         <div className='flex items-center justify-center'>
-          <div id="googleLoginBtn"></div>
+          <div id="googleLoginBtn" className='w-full'></div>
         </div>
 
         <div className="relative flex items-center justify-center my-6">
