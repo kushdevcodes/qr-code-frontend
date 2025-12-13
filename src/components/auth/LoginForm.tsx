@@ -25,11 +25,12 @@ const LoginForm = () => {
       window.google.accounts.id.renderButton(
         document.getElementById("googleLoginBtn"),
         {
-          theme: "",
+          type: "standard", 
+          theme: "outline",
           size: "large",
           shape: "pill",
           width: "100%",
-          text: "",
+          text: "continue",
           logo_alignment: "center",
         }
       );
@@ -114,7 +115,7 @@ const LoginForm = () => {
 
       <div className="bg-[#F5F5F5]/80 w-full sm:w-4/6 md:w-3/6 lg:w-2/6 rounded-2xl px-4 md:px-8 pt-4 md:pt-8 pb-4 flex flex-col justify-between">
 
-        <div className="">
+        <div className='flex items-center justify-center'>
           <div id="googleLoginBtn" className="w-full"></div>
         </div>
 
