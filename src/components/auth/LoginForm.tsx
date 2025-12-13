@@ -30,7 +30,7 @@ const LoginForm = () => {
           size: "large",
           shape: "pill",
           width: "100%",
-          text: "continue",
+          text: "continue_with",
           logo_alignment: "center",
         }
       );
