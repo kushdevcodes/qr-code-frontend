@@ -23,17 +23,23 @@ import TermsAndConditions from './pages/public/termsAndConditions/TermsAndCondit
 import CancellationAndRefundPolicy from './pages/public/cancellationAndRefundPolicy.tsx/CancellationAndRefundPolicy';
 import ShippingAndDeliveryPolicy from './pages/public/shippingAndDeliveryPolicy/ShippingAndDeliveryPolicy';
 import ContactUs from './pages/public/contactUs/ContactUs';
+import Pricing from './pages/public/pricing/Pricing';
+import RegisterSuccess from './pages/public/registerSuccess/RegisterSuccess';
+import ScrollToTop from './components/common/ScrollToTop';
 
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
         <Route path="/cancellation-and-refundpolicy" element={<CancellationAndRefundPolicy />} />
         <Route path="/shipping-and-delivery-policy" element={<ShippingAndDeliveryPolicy />} />
         <Route path="/contact-us" element={<ContactUs />} />
+        <Route path="/pricing" element={<Pricing />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/register-success" element={<RegisterSuccess />}/>
         <Route path="/login" element={<Login />} />
         <Route path="/verify-otp" element={<VerifyOtp />} />
         <Route path="/find-email" element={<FindEmail />} />

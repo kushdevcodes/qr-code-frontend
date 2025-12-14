@@ -37,8 +37,8 @@ const RegisterForm = () => {
         setError(data.message || "Google signup failed");
         return;
       }
-
-      navigate("/dashboard");
+      
+      navigate("/register-success");
     } catch (err) {
       console.error(err);
       setError("Google signup failed.");
@@ -195,16 +195,16 @@ const RegisterForm = () => {
 
                   <div className="hidden md:block absolute -left-2 md:-left-2 top-0 md:top-4 w-0 h-0 md:border-t-8 md:border-b-8 md:border-r-8 md:border-t-transparent md:border-b-transparent md:border-r-white"></div>
 
-                  <p className={`${validation.length ? 'text-green-600' : 'text-red-500 text-sm'}`}>
+                  <p className={`${validation.length ? 'text-green-600 text-sm' : 'text-red-500 text-sm'}`}>
                     {validation.length ? '✅' : '❌'} At least 8 characters
                   </p>
-                  <p className={`${validation.uppercase ? 'text-green-600' : 'text-red-500 text-sm'}`}>
+                  <p className={`${validation.uppercase ? 'text-green-600 text-sm' : 'text-red-500 text-sm'}`}>
                     {validation.uppercase ? '✅' : '❌'} One uppercase letter
                   </p>
-                  <p className={`${validation.lowercase ? 'text-green-600' : 'text-red-500 text-sm'}`}>
+                  <p className={`${validation.lowercase ? 'text-green-600 text-sm' : 'text-red-500 text-sm'}`}>
                     {validation.lowercase ? '✅' : '❌'} One lowercase letter
                   </p>
-                  <p className={`${validation.number ? 'text-green-600' : 'text-red-500 text-sm'}`}>
+                  <p className={`${validation.number ? 'text-green-600 text-sm' : 'text-red-500 text-sm'}`}>
                     {validation.number ? '✅' : '❌'} One number
                   </p>
                 </div>

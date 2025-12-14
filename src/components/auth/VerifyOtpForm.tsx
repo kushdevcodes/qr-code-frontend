@@ -82,7 +82,7 @@ const VerifyOtpForm = () => {
       console.log(data);
 
       if (purpose == 'email_verification') {
-        navigate('/login')
+        navigate('/register-success')
       }
       else {
         navigate("/reset-password", {
