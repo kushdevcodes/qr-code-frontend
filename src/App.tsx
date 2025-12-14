@@ -26,6 +26,7 @@ import ContactUs from './pages/public/contactUs/ContactUs';
 import Pricing from './pages/public/pricing/Pricing';
 import RegisterSuccess from './pages/public/registerSuccess/RegisterSuccess';
 import ScrollToTop from './components/common/ScrollToTop';
+import PrivacyPolicy from './pages/public/privacyPolicy/PrivacyPolicy';
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
         <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
         <Route path="/cancellation-and-refundpolicy" element={<CancellationAndRefundPolicy />} />
         <Route path="/shipping-and-delivery-policy" element={<ShippingAndDeliveryPolicy />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/register" element={<Register />} />
