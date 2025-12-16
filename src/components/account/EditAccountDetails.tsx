@@ -4,6 +4,7 @@ import { baseUrl } from "../../common/constant";
 import { useAuth } from "../../context/AuthContext";
 import PhoneInput from "react-phone-input-2";
 import 'react-phone-input-2/lib/high-res.css';
+import UserSubscriptionPanel from "./UserSubscriptionPanel";
 
 const EditAccountDetails = () => {
   const [activeTab, setActiveTab] = useState<"profile" | "billing">("profile");
@@ -266,9 +267,7 @@ const EditAccountDetails = () => {
         )}
 
         {activeTab === "billing" && (
-          <div className="p-4 bg-white rounded-xl shadow-sm">
-            <h3 className="text-xl font-semibold mb-4">Billing Information</h3>
-          </div>
+          <UserSubscriptionPanel />
         )}
       </div>
     </div>

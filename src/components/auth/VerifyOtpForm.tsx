@@ -183,7 +183,7 @@ const VerifyOtpForm = () => {
           Didn't receive it?{' '}
           <button
             onClick={handleResendOtp}
-            disabled={isResendDisabled || resendLoading || hasResentOnce}
+            disabled={isResendDisabled || resendLoading || hasResentOnce || !userId}
             className={`ml-1 font-semibold ${isResendDisabled || resendLoading || hasResentOnce ? 'text-gray-400' : 'text-[#036AFF] hover:underline'
               }`}
           >

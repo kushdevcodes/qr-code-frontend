@@ -8,7 +8,51 @@ import CustomQRCode from '../../qrCodes/CustomQRCode';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import Skeleton from '../../common/Skeletion';
 
-const HomeTab = () => {
+const UsageBar = ({
+  label,
+  used,
+  limit,
+}: {
+  label: string;
+  used: number;
+  limit: number;
+}) => {
+  if (limit === Infinity || !limit) {
+    return (
+      <div className="flex flex-col gap-1">
+        <div className="flex justify-between items-baseline font-semibold text-gray-800">
+          <span className="text-sm md:text-base">{label}</span>
+          <span className="text-base md:text-xl font-semibold">NA</span>
+        </div>
+        <div className="w-full bg-gray-200 rounded-full h-2">
+          <div
+            className="bg-green-600 h-2 rounded-full transition-all"
+            style={{ width: `100%` }}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  const percent = Math.min((used / limit) * 100, 100);
+
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex justify-between items-baseline font-semibold text-gray-800">
+        <span className="text-sm md:text-base">{label}</span>
+        <span className="text-base md:text-xl font-semibold">{used}/{limit}</span>
+      </div>
+      <div className="w-full bg-gray-200 rounded-full h-2">
+        <div
+          className="bg-blue-600 h-2 rounded-full transition-all"
+          style={{ width: `${percent}%` }}
+        />
+      </div>
+    </div>
+  );
+};
+
+const HomeTab = ({ usage, usageLoading }: any) => {
   const [qrCodes, setQrCodes] = useState<QrCode[]>([]);
   const [scanAnalytics, setScanAnalytics] = useState<{ [date: string]: number }>({});
   const [loading, setLoading] = useState(true);
@@ -16,6 +60,7 @@ const HomeTab = () => {
   const [latestBlog, setLatestBlog] = useState<any>(null);
   const { token, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  console.log(usage);
 
   const fetchQrCodes = async () => {
     if (!token) return;
@@ -148,35 +193,26 @@ const HomeTab = () => {
             <p className="text-xl sm:text-2xl font-semibold">TOTAL SCANS</p>
             <p className="text-4xl sm:text-6xl mt-2 font-bold">{totalScans}</p>
           </div>
-          <div className="row-span-2 bg-white rounded-xl">
-            {/* <p className="text-xl sm:text-2xl font-semibold text-gray-700 mb-1">LATEST BLOG</p> */}
-            {latestBlog ? (
-              <button
-                onClick={() => navigate(`/blog/${latestBlog.slug}`)}
-                className="flex relative cursor-pointer p-0 rounded-lg overflow-hidden group items-center justify-center"
-              >
-                <img
-                  src={latestBlog.coverImageUrl}
-                  alt={latestBlog.title}
-                  className="object-cover rounded-lg"
-                />
 
-                {/* Hover overlay */}
-                <div className="
-                  absolute inset-0 bg-black/50 
-                  opacity-0 group-hover:opacity-100 
-                  transition-opacity duration-300
-                  flex items-center justify-center
-                ">
-                  <p className="text-white text-sm sm:text-base font-semibold px-2 text-center">
-                    {latestBlog.title}
-                  </p>
-                </div>
-              </button>
-            ) : (
-              <p className="text-gray-400">No blogs found</p>
-            )}
+          <div className="row-span-2 bg-white rounded-xl p-4 md:p-6 flex flex-col justify-between gap-4">
+            {/* <div>
+              <p className="text-lg text-gray-500">Plan:  <span className="text-lg text-gray-900 font-bold uppercase">{usage.plan}</span></p>
+              <p className="text-xl font-bold uppercase">{usage.plan}</p>
+            </div> */}
+
+            <UsageBar
+              label="QR Codes"
+              used={usage.qrCodes.used}
+              limit={usage.qrCodes.limit}
+            />
+
+            <UsageBar
+              label="Monthly Scans"
+              used={usage.scans.used}
+              limit={usage.scans.limit}
+            />
           </div>
+
           <div className="col-span-2 row-span-4 bg-white rounded-xl shadow p-4 md:p-6">
             <p className="text-xl sm:text-2xl font-semibold text-gray-700 mb-2">Scans Over Time</p>
             <ResponsiveContainer width="100%" height={200} className="mt-2">

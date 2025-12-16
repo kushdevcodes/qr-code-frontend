@@ -9,7 +9,7 @@ import { QrCode } from '../../../interface/QrCode';
 import CustomQRCode from '../../qrCodes/CustomQRCode';
 import Skeleton from '../../common/Skeletion';
 
-const QrCodeTab = () => {
+const QrCodeTab = ({ usage }: any) => {
     const [qrCodes, setQrCodes] = useState<QrCode[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);

@@ -103,10 +103,12 @@ const CreateQrCodeForm = () => {
 
   //Dynamic Options
   const [isDynamic, setIsDynamic] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<any>(null);
   const [loading, setLoading] = useState(false);
 
   const [selectedTab, setSelectedTab] = useState<"data" | "styles">("data");
+
+  const isLimitError = error?.toLowerCase().includes("limit");
 
 
   const handleInitialSubmit = async (e: React.FormEvent) => {
@@ -1345,7 +1347,11 @@ const CreateQrCodeForm = () => {
 
   return (
     <div className="mx-auto mt-4 md:mt-8">
-      {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
+      {error && <p className="text-red-500 text-sm mb-4">{error.message}</p>}
+
+      {isLimitError && (
+        <UpgradeModal onClose={() => setError(null)} />
+      )}
 
       <form onSubmit={step === 3 ? handleFinalSubmit : (e) => e.preventDefault()} className="space-y-6">
         {step === 1 && renderStep1()}
@@ -1357,3 +1363,39 @@ const CreateQrCodeForm = () => {
 };
 
 export default CreateQrCodeForm;
+
+
+const UpgradeModal = ({ onClose }: any) => {
+  const navigate = useNavigate();
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+      <div className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl">
+        <h2 className="text-xl font-semibold mb-2">
+          Plan limit reached 🚫
+        </h2>
+
+        <p className="text-gray-600 mb-6">
+          You’ve reached your plan limit. Upgrade your plan to create more QR
+          codes and unlock higher scan limits.
+        </p>
+
+        <div className="flex justify-end gap-3">
+          <button
+            onClick={onClose}
+            className="px-4 py-2 rounded-lg border text-gray-700 hover:bg-gray-100"
+          >
+            Cancel
+          </button>
+
+          <button
+            onClick={() => navigate("/pricing")}
+            className="px-4 py-2 rounded-lg bg-black text-white hover:bg-gray-900"
+          >
+            View Pricing
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

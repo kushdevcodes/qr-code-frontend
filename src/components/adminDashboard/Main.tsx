@@ -3,11 +3,12 @@ import { useSearchParams } from "react-router-dom";
 import UsersTab from "./tabs/UsersTab";
 import SupportTab from "./tabs/SupportTab";
 import ContactTab from "./tabs/ContactTab";
+import SubscriptionsTab from "./tabs/SubscriptionsTab";
 
 const Main = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get("tab") || "blogs";
-  const setActiveTab = (tab: "blogs" | "users" | "support" | "contact") => {
+  const setActiveTab = (tab: "blogs" | "users" | "support" | "contact" | "subscriptions") => {
     setSearchParams({ tab });
   };
 
@@ -53,6 +54,16 @@ const Main = () => {
         >
           CONTACT
         </div>
+
+        <div
+          onClick={() => setActiveTab("subscriptions")}
+          className={`my-4 px-4 py-4 rounded-xl cursor-pointer font-semibold hover:bg-white text-lg transition-all duration-300 ${tabParam === "subscriptions"
+            ? "bg-white shadow-[0_0_20px_rgba(100,100,100,0.5)]"
+            : "bg-none"
+            }`}
+        >
+          SUBSCRIPTIONS
+        </div>
       </div>
 
       {/* Right Content */}
@@ -68,6 +79,9 @@ const Main = () => {
         )}
         {tabParam === "contact" && (
           <ContactTab />
+        )}
+        {tabParam === "subscriptions" && (
+          <SubscriptionsTab />
         )}
       </div>
     </div>
