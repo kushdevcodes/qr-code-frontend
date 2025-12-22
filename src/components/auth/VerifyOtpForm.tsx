@@ -132,46 +132,64 @@ const VerifyOtpForm = () => {
   };
 
   return (
-    <div className="bg-[#F5F5F5]/80 h-6/7 w-2/6 rounded-2xl px-8 pt-8 pb-4 flex flex-col justify-between">
-      <div>
-        <h2 className="text-5xl font-bold text-center text-[#141414]">CHECK</h2>
-        <h2 className="text-5xl font-bold text-center text-[#141414] mb-6">
-          YOUR EMAIL
-        </h2>
+    <div className="flex flex-col items-center justify-center w-full gap-2 md:gap-4">
+      {/* Header */}
+      <div className="flex flex-row items-center">
+        <img
+          src="/main-logo-small.png"
+          alt="logo"
+          className="h-22 w-22 pb-6 object-contain"
+        />
+        <div className="flex flex-col items-start">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-700">
+            CHECK
+          </h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-700 mb-6">
+            YOUR EMAIL
+          </h2>
+        </div>
       </div>
 
-      <div>
+      {/* Card */}
+      <div className="bg-[#F5F5F5]/80 w-full sm:w-4/6 md:w-3/6 lg:w-2/6 rounded-2xl px-4 md:px-8 pt-6 md:pt-8 pb-6 flex flex-col justify-between">
         <form onSubmit={handleVerify}>
-          {error && <p className="text-red-500 font-semibold text-sm mb-4 text-center">{error}</p>}
+          {error && (
+            <p className="text-red-500 font-normal text-sm mb-4 text-center">
+              {error}
+            </p>
+          )}
 
-          <div className="flex justify-center gap-8 mb-8">
+          {/* OTP Inputs */}
+          <div className="flex justify-center gap-3 md:gap-6 mb-8">
             {otp.map((digit: any, i: any) => (
               <input
                 key={i}
                 type="text"
                 inputMode="numeric"
-                placeholder='0'
                 maxLength={1}
+                // placeholder="0"
                 value={digit}
                 onChange={(e) => handleChange(e.target.value, i)}
                 onKeyDown={(e) => handleKeyDown(e, i)}
-                ref={(el) => {
-                  inputRefs.current[i] = el!;
-                }}
-                className="w-15 h-15 text-center font-semibold text-lg bg-[#FFFFFF] rounded-lg shadow"
+                ref={(el):any => (inputRefs.current[i] = el!)}
+                className="w-12 h-12 md:w-14 md:h-14 text-center text-lg font-normal bg-white rounded-xl shadow focus:outline-none"
               />
             ))}
           </div>
 
+          {/* Verify Button */}
           <button
             type="submit"
-            className={`w-full py-4 rounded-xl ${isLoading || !userId ? 'bg-gray-400' : 'bg-[#036AFF]'
-              } text-white text-xl font-bold`}
             disabled={isLoading || !userId}
+            className={`w-full py-3 md:py-4 rounded-xl text-white text-xl font-bold
+            ${isLoading || !userId
+                ? 'bg-gray-400'
+                : 'bg-blue-600 hover:bg-blue-700'
+              }`}
           >
             {isLoading ? (
               <div className="flex justify-center items-center">
-                <div className="spinner-border animate-spin w-7 h-7 border-4 border-white rounded-full border-t-transparent" />
+                <div className="animate-spin w-7 h-7 border-4 border-white rounded-full border-t-transparent" />
               </div>
             ) : (
               'VERIFY OTP'
@@ -179,12 +197,16 @@ const VerifyOtpForm = () => {
           </button>
         </form>
 
-        <p className="text-center text-[#141414] text-sm mt-4">
-          Didn't receive it?{' '}
+        {/* Resend */}
+        <p className="text-center text-gray-600 text-sm mt-4">
+          Didn’t receive it?
           <button
             onClick={handleResendOtp}
             disabled={isResendDisabled || resendLoading || hasResentOnce || !userId}
-            className={`ml-1 font-semibold ${isResendDisabled || resendLoading || hasResentOnce ? 'text-gray-400' : 'text-[#036AFF] hover:underline'
+            className={`ml-1 cursor-pointer
+            ${isResendDisabled || resendLoading || hasResentOnce
+                ? 'text-gray-400'
+                : 'text-blue-600 hover:underline'
               }`}
           >
             {resendLoading
@@ -197,6 +219,7 @@ const VerifyOtpForm = () => {
       </div>
     </div>
   );
+
 };
 
 export default VerifyOtpForm;
