@@ -1,6 +1,7 @@
 import "./styles/BlogStyles.css"
 import React, { useEffect, useRef, useState } from "react";
 import { baseUrl } from "../../common/constant";
+import Skeleton from "../common/Skeletion";
 
 interface Blog {
   title: string;
@@ -55,19 +56,46 @@ const BlogDetails: React.FC<BlogDetailsProps> = ({ slug }) => {
     }
   }, [blog]);
 
-  const scrollToHeading = (idx: number) => {
-    const heading = document.getElementById(`heading-${idx}`);
-    if (heading) heading.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  if (loading || !blog) return (
+    <div className="flex flex-row gap-8">
+      <div className="flex justify-center mx-auto w-full p-4 md:p-8 bg-[#F5F5F5]/80 rounded-2xl mt-4 md:mt-8">
+        <div className="w-full md:w-2/3 space-y-6">
 
-  if (loading) return <div>Loading...</div>;
-  if (!blog) return <div>Blog not found</div>;
+          {/* Title */}
+          <Skeleton className="h-12 md:h-16 w-3/4 mx-auto" />
+
+          {/* Cover image */}
+          <Skeleton className="h-64 md:h-96 w-full rounded-xl" />
+
+          {/* Content lines */}
+          <div className="space-y-4">
+            <Skeleton className="h-5 w-full" />
+            <Skeleton className="h-5 w-11/12" />
+            <Skeleton className="h-5 w-10/12" />
+            <Skeleton className="h-5 w-full" />
+            <Skeleton className="h-5 w-9/12" />
+          </div>
+
+        </div>
+      </div>
+
+      {/* Optional sidebar skeleton (if you re-enable TOC later) */}
+      {/* 
+      <div className="hidden md:flex flex-col w-1/3 p-8 bg-[#F5F5F5]/80 rounded-2xl mt-4 md:mt-8 space-y-4">
+        <Skeleton className="h-8 w-1/2" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-5/6" />
+        <Skeleton className="h-4 w-4/6" />
+      </div>
+      */}
+    </div>
+  )
 
   return (
     <div className="flex flex-row gap-8">
       <div className="flex justify-center mx-auto w-full p-4 md:p-8 bg-[#F5F5F5]/80 rounded-2xl mt-4 md:mt-8">
-        <div className="w-2/3">
-          <h1 className="text-5xl font-extrabold mb-8 text-center justify-center">{blog.title}</h1>
+        <div className="w-full md:w-2/3">
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-8 text-center justify-center">{blog.title}</h1>
           <img src={blog.coverImageUrl} />
           {blog.image && (
             <img src={blog.image} alt="Cover" className="mb-6 rounded-lg" />
