@@ -29,7 +29,7 @@ import ScrollToTop from './components/common/ScrollToTop';
 import PrivacyPolicy from './pages/public/privacyPolicy/PrivacyPolicy';
 import QrCodePlacement from './pages/public/qrCodePlacement/QrCodePlacement';
 import QrCodeUseCases from './pages/public/qrCodeUseCases/QrCodeUseCases';
-import AnalyticsTracker from './components/common/AnalyticsTracker';
+import AnalyticsTracker from './common/AnalyticsTracker';
 
 
 

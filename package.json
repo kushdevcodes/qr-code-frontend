@@ -22,6 +22,7 @@
     "jspdf": "^3.0.1",
     "leaflet": "^1.9.4",
     "nanoid": "^5.1.5",
+    "posthog-js": "^1.310.1",
     "qr-code-styling": "^1.9.2",
     "qrcode.react": "^4.2.0",
     "react": "^19.1.0",
