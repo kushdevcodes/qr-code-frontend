@@ -27,10 +27,16 @@ import Pricing from './pages/public/pricing/Pricing';
 import RegisterSuccess from './pages/public/registerSuccess/RegisterSuccess';
 import ScrollToTop from './components/common/ScrollToTop';
 import PrivacyPolicy from './pages/public/privacyPolicy/PrivacyPolicy';
+import QrCodePlacement from './pages/public/qrCodePlacement/QrCodePlacement';
+import QrCodeUseCases from './pages/public/qrCodeUseCases/QrCodeUseCases';
+import AnalyticsTracker from './components/common/AnalyticsTracker';
+
+
 
 function App() {
   return (
     <Router>
+      <AnalyticsTracker />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -51,6 +57,8 @@ function App() {
         <Route path="/qrcodes/link/:id" element={<QrRedirect />} />
         <Route path="/qr/:shortCode" element={<QrRedirect />} />
         <Route path="/page/:shortCode" element={<QrPage />} />
+        <Route path="/qr-code-placement" element={<QrCodePlacement />} />
+        <Route path="/qr-code-use-cases" element={<QrCodeUseCases />} />
 
         <Route path="/dashboard" element={<ProtectedRoute element={<Dashboard />}/>} />
         <Route path="/account" element={<ProtectedRoute element={<Account />} />} />

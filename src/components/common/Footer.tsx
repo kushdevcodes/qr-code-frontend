@@ -36,10 +36,11 @@ const Footer = () => {
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-3">Use Cases</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-3">Resources</h3>
           <ul className="space-y-2 text-gray-700 text-sm">
-            <li className="hover:text-black cursor-pointer"></li>
-            <li className="hover:text-black cursor-pointer"></li>
+            <li className="hover:text-black cursor-pointer" onClick={() => navigate("/blog")}>Blog</li>
+            <li className="hover:text-black cursor-pointer" onClick={() => navigate("/qr-code-placement")}>QR Code Placement</li>
+            <li className="hover:text-black cursor-pointer" onClick={() => navigate("/qr-code-use-cases")}>QR Code Use Cases</li>
             <li className="hover:text-black cursor-pointer"></li>
             <li className="hover:text-black cursor-pointer"></li>
           </ul>
@@ -49,7 +50,6 @@ const Footer = () => {
           <h3 className="text-lg font-semibold text-gray-900 mb-3">Support</h3>
           <ul className="space-y-2 text-gray-700 text-sm">
             <li className="hover:text-black cursor-pointer" onClick={() => navigate("/contact-us")}>Contact Us</li>
-            <li className="hover:text-black cursor-pointer" onClick={() => navigate("/blog")}>Blog</li>
             <li className="hover:text-black cursor-pointer">Guides</li>
           </ul>
         </div>
@@ -57,8 +57,8 @@ const Footer = () => {
         <div>
           <h3 className="text-lg font-semibold text-gray-900 mb-3">About Us</h3>
           <ul className="space-y-2 text-gray-700 text-sm">
-            <li className="hover:text-black cursor-pointer"></li>
-            <li className="hover:text-black cursor-pointer"></li>
+            <li className="hover:text-black cursor-pointer" onClick={() => navigate("/terms-and-conditions")}>Terms and Conditions</li>
+            <li className="hover:text-black cursor-pointer" onClick={() => navigate("/privacy-policy")}>Privacy Policy</li>
             <li className="hover:text-black cursor-pointer"></li>
           </ul>
         </div>
