@@ -19,7 +19,7 @@ createRoot(document.getElementById('root')!).render(
       <HelmetProvider>
         <AuthProvider>
           <App />
-          <ChatbotWidget />
+          {/* <ChatbotWidget /> */}
         </AuthProvider>
       </HelmetProvider>
     </PostHogProvider>
