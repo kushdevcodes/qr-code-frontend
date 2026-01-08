@@ -30,6 +30,8 @@ import PrivacyPolicy from './pages/public/privacyPolicy/PrivacyPolicy';
 import QrCodePlacement from './pages/public/qrCodePlacement/QrCodePlacement';
 import QrCodeUseCases from './pages/public/qrCodeUseCases/QrCodeUseCases';
 import AnalyticsTracker from './common/AnalyticsTracker';
+import StaticQrCode from './pages/public/staticQrCode/StaticQrCode';
+import DynamicQrCodes from './pages/public/dynamicQrCode.tsx/DynamicQrCode';
 
 
 
@@ -59,6 +61,8 @@ function App() {
         <Route path="/page/:shortCode" element={<QrPage />} />
         <Route path="/qr-code-placement" element={<QrCodePlacement />} />
         <Route path="/qr-code-use-cases" element={<QrCodeUseCases />} />
+        <Route path="/static-qr-codes" element={<StaticQrCode />} />
+        <Route path="/dynamic-qr-codes" element={<DynamicQrCodes />} />
 
         <Route path="/dashboard" element={<ProtectedRoute element={<Dashboard />}/>} />
         <Route path="/account" element={<ProtectedRoute element={<Account />} />} />

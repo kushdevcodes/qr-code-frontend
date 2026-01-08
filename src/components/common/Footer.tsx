@@ -28,8 +28,8 @@ const Footer = () => {
         <div>
           <h3 className="text-lg font-semibold text-gray-900 mb-3">Product</h3>
           <ul className="space-y-2 text-gray-700 text-sm">
-            <li className="hover:text-black cursor-pointer">Static QR Code</li>
-            <li className="hover:text-black cursor-pointer">Dynamic QR Codes</li>
+            <li className="hover:text-black cursor-pointer" onClick={() => navigate("/static-qr-codes")}>Static QR Code</li>
+            <li className="hover:text-black cursor-pointer" onClick={() => navigate("/dynamic-qr-codes")}>Dynamic QR Codes</li>
             <li className="hover:text-black cursor-pointer">Features</li>
             <li className="hover:text-black cursor-pointer" onClick={() => navigate("/pricing")}>Pricing</li>
           </ul>
