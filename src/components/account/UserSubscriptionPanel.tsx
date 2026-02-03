@@ -15,15 +15,35 @@ const UserSubscriptionPanel = () => {
     const res = await axios.get(`${baseUrl}/subscription/me`, {
       headers: { Authorization: `Bearer ${token}` }
     });
-
-    // Pick the latest subscription
     setSubscription(res.data.subscriptions[0]);
   };
 
+  // Helper function for descriptive dates
+  const formatDate = (dateString: string) => {
+    if (!dateString) return "-";
+    return new Date(dateString).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  };
+
+  const cancelSubscription = async () => {
+    try {
+      await axios.post(`${baseUrl}/payment/cancel`, {}, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
+      alert("Subscription will cancel at end of cycle");
+      fetchMySubscription();
+
+    } catch (err) {
+      alert("Failed to cancel subscription");
+    }
+  };
+
   if (!subscription) {
-    return (
-      <div className="">No subscription found</div>
-    );
+    return <div className="">No subscription found</div>;
   }
 
   return (
@@ -55,32 +75,29 @@ const UserSubscriptionPanel = () => {
 
         <p>
           <span className="font-semibold">Start Date:</span>{" "}
-          {subscription.startDate
-            ? new Date(subscription.startDate).toLocaleDateString()
-            : "-"}
+          {formatDate(subscription.startDate)}
         </p>
 
         <p>
           <span className="font-semibold">End Date:</span>{" "}
-          {subscription.endDate
-            ? new Date(subscription.endDate).toLocaleDateString()
-            : "-"}
+          {formatDate(subscription.endDate)}
         </p>
 
         <p>
           <span className="font-semibold">Renews On:</span>{" "}
-          {subscription.nextBillingDate
-            ? new Date(subscription.nextBillingDate).toLocaleDateString()
-            : "—"}
+          {formatDate(subscription.nextBillingDate)}
         </p>
       </div>
 
       <div className="mt-6 flex gap-3">
-        <button className="px-4 py-2 bg-blue-600 text-white rounded-lg">
+        <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
           Upgrade Plan
         </button>
 
-        <button className="px-4 py-2 bg-red-600 text-white rounded-lg">
+        <button
+          onClick={cancelSubscription}
+          className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition"
+        >
           Cancel Subscription
         </button>
       </div>

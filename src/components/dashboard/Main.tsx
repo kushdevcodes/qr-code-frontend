@@ -134,7 +134,8 @@ const Main = () => {
         </div>
         <button
           onClick={() => setActiveTab("plan")}
-          className={`flex flex-col px-4 py-3 rounded-xl cursor-pointer font-semibold hover:bg-white text-base md:text-lg transition-all duration-300 bg-white shadow-[0_0_20px_rgba(100,100,100,0.5)]`}
+          className={`${usage.plan.toUpperCase() != "FREE" ? "" : "cursor-pointer"}flex flex-col px-4 py-3 rounded-xl font-semibold hover:bg-white text-base md:text-lg transition-all duration-300 bg-white shadow-[0_0_20px_rgba(100,100,100,0.5)]`}
+          disabled={usage.plan.toUpperCase() != "FREE"}
         >
           <div className="flex itmes-center gap-2 font-semibold">
             <Package className="size-6" />

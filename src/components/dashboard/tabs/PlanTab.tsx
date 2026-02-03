@@ -1,3 +1,5 @@
+import PricingForm from "../../pricing/PricingForm";
+
 // ./tabs/PlanTab.tsx
 const ProgressBar = ({
   used,
@@ -36,38 +38,9 @@ const PlanTab = ({ usage }: { usage: any }) => {
   const plan = usage.plan.toUpperCase();
 
   return (
-    <div className="flex flex-col gap-8 max-w-xl">
-      {/* Plan Card */}
-      <div className="bg-white rounded-2xl p-6 shadow flex flex-col gap-6">
-        <div>
-          <p className="text-sm text-gray-500">Current Plan</p>
-          <h2 className="text-2xl font-bold">{plan}</h2>
-        </div>
-
-        {/* QR Usage */}
-        <div className="flex flex-col gap-2">
-          <p className="font-semibold text-sm">QR Codes</p>
-          <ProgressBar
-            used={usage.qrCodes.used}
-            limit={usage.qrCodes.limit}
-          />
-        </div>
-
-        {/* Scan Usage */}
-        <div className="flex flex-col gap-2">
-          <p className="font-semibold text-sm">Scans this month</p>
-          <ProgressBar
-            used={usage.scans.used}
-            limit={usage.scans.limit}
-          />
-        </div>
-      </div>
-
-      {/* CTA */}
+    <div>
       {plan === "FREE" && (
-        <button className="self-start px-8 py-3 bg-black text-white rounded-xl font-semibold hover:opacity-90 transition">
-          Upgrade Plan
-        </button>
+        <PricingForm />
       )}
     </div>
   );

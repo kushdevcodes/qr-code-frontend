@@ -32,6 +32,7 @@ import QrCodeUseCases from './pages/public/qrCodeUseCases/QrCodeUseCases';
 import AnalyticsTracker from './common/AnalyticsTracker';
 import StaticQrCode from './pages/public/staticQrCode/StaticQrCode';
 import DynamicQrCodes from './pages/public/dynamicQrCode.tsx/DynamicQrCode';
+import PaymentSuccess from './pages/protected/paymentSuccess/PaymentSuccess';
 
 
 
@@ -48,6 +49,7 @@ function App() {
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/pricing" element={<Pricing />} />
+        <Route path="/payment/success" element={<PaymentSuccess />} />
         <Route path="/register" element={<Register />} />
         <Route path="/register-success" element={<RegisterSuccess />}/>
         <Route path="/login" element={<Login />} />

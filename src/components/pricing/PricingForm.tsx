@@ -85,7 +85,7 @@ const PricingForm = () => {
       {/* Pricing Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {plans.map((p) => (
-          <div key={p.id} className="border rounded-xl p-6 shadow">
+          <div key={p.id} className="bg-white border border-gray-100 rounded-xl p-6 shadow">
             <h2 className="text-2xl font-bold mb-2">{p.name}</h2>
             <p className="text-3xl font-semibold">
               ₹{cycle === "monthly" ? p.monthly : p.annual}
@@ -98,15 +98,16 @@ const PricingForm = () => {
             </ul>
 
             <button
-              className="bg-blue-600 text-white mt-4 px-4 py-2 rounded-lg w-full cursor-pointer"
+              className={`${p.id == 'free' ? "bg-gray-400 cursor-not-allowed" : "bg-blue-600 cursor-pointer"} text-white mt-4 px-4 py-2 rounded-lg w-full`}
               onClick={() =>
                 handleCheckout(
                   p.id,
                   cycle === "monthly" ? p.monthly : p.annual
                 )
               }
+              disabled={p.id == "free"}
             >
-              Choose Plan
+              {p.id == "free" ? "Activated" : "Choose Plan"}
             </button>
           </div>
         ))}
