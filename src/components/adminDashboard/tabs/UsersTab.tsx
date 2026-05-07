@@ -23,7 +23,6 @@ const UsersTab = () => {
         },
       });
       setUsers(data.users);
-      console.log(data)
     } catch (err) {
       console.error(err);
       setError("Failed to fetch users.");
@@ -80,25 +79,6 @@ const UsersTab = () => {
                   })}
                 </p>
               </div>
-
-              {/* <div className="flex gap-4">
-                <button
-                  className="text-yellow-600 font-semibold px-8 py-4 border border-yellow-500 cursor-pointer rounded-lg hover:shadow-[0_0_15px_rgba(234,179,8,0.6)] transition-shadow"
-                >
-                  Edit
-                </button>
-
-                <button
-                  onClick={() => {
-                    setUserToDelete(user);
-                    setShowConfirmModal(true);
-                    setConfirmInput("");
-                  }}
-                  className="text-red-500 font-semibold px-8 py-4 border border-red-500 cursor-pointer rounded-lg hover:shadow-[0_0_15px_rgba(239,68,68,0.6)] transition-shadow"
-                >
-                  Delete
-                </button>
-              </div> */}
             </div>
           ))
         )}
