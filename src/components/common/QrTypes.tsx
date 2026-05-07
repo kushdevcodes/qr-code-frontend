@@ -5,7 +5,7 @@ import telegram from "../../assets/social-icons/telegram.png";
 import linkedin from "../../assets/social-icons/linkedin2.png";
 import whatsapp from "../../assets/social-icons/whatsapp.png";
 import spotify from "../../assets/social-icons/spotify.png";
-import { AlignLeft, AtSign, Calendar, Clipboard, CreditCard, DollarSign, File, FileText, Image, Layout, Link, MapPin, MessageSquare, Music, Phone, Rss, Tv, User, Video, Wifi } from "react-feather";
+import { AlignLeft, AtSign, Calendar, Clipboard, CreditCard, DollarSign, File, FileText, Image, Layout, Link, Lock, MapPin, MessageSquare, Music, Phone, Rss, Tv, User, Video, Wifi } from "react-feather";
 
 export const qrTypes = [
     { label: "URL/Link", value: "URL", size: "col-span-2 md:col-span-3 lg:col-span-4 xl:col-span-7", supportIcon: <Link />, iconType: 1 },
@@ -39,5 +39,5 @@ export const qrTypes = [
     { label: "Social Media", value: "SOCIALMEDIA", size: "col-span-2 md:col-span-3", supportIcon: <User />, iconType: 1 },
     { label: "X / Twitter", value: "TWITTER", size: "col-span-1 md:col-span-2", supportIcon: <Rss />, iconType: 1 },
     { label: "Payment", value: "PAYMENT", size: "col-span-1 md:col-span-2", supportIcon: <CreditCard />, iconType: 1 },
-    { label: "UPI Payment", value: "UPI", size: "col-span-2 md:col-span-3 xl:col-span-5", supportIcon: <DollarSign />, iconType: 1 },
+    { label: "UPI Payment", value: "UPI", size: "col-span-2 md:col-span-3 xl:col-span-5", supportIcon: <Lock />, iconType: 4 },
 ];

@@ -187,7 +187,8 @@ const CreateQrCodeForm = () => {
               setQrType(type.value);
               setStep(2);
             }}
-            className={`flex items-center text-sm sm:text-base md:text-lg justify-center text-start border rounded-xl px-2 md:px-4 py-2 font-medium transition-all gap-2 md:gap-3 bg-white text-gray-800 hover:bg-gray-100 border-gray-300 ${type.size}`}
+            disabled={type.iconType == 4}
+            className={`flex items-center text-sm sm:text-base md:text-lg justify-center text-start border rounded-xl px-2 md:px-4 py-2 font-medium transition-all gap-2 md:gap-3 bg-white text-gray-800 hover:bg-gray-100 border-gray-300 ${type.size} ${type.iconType == 4 ? "bg-gray-100 text-gray-400 cursor-not-allowed opacity-70" : "cursor-pointer"}`}
           >
             {type.iconType == 1 && (
               <>
@@ -209,6 +210,12 @@ const CreateQrCodeForm = () => {
                 </span>
 
               </div>
+            )}
+
+            {type.iconType == 4 && (
+              <>
+                {type.supportIcon}{type.label}
+              </>
             )}
 
           </button>
@@ -355,8 +362,6 @@ const CreateQrCodeForm = () => {
 
     </div>
   );
-
-  console.log(createdQRCode)
 
   const renderStep3 = () => (
     <>
