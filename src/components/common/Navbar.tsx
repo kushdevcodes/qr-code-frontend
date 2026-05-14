@@ -50,7 +50,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="w-full bg-[#F5F5F5]/80 px-6 py-4 flex justify-between items-center z-50 rounded-2xl relative">
+    <nav className="w-full bg-[#F5F5F5]/80 px-6 py-4 flex justify-between items-center z-50 rounded-2xl relative" aria-label="Main navigation">
       {/* Logo */}
       <button
         className="text-2xl font-bold text-gray-900 cursor-pointer flex items-center gap-3"

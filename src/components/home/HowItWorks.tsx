@@ -15,6 +15,7 @@ const HowItWorks = () => {
       description:
         "Select the type of QR Code you want to create — whether it's a URL, text, email, phone number, Wi-Fi, vCard, or any other option. Each type serves a unique purpose based on what you want people to scan and see.",
       image: step1,
+      alt: 'QR code type selection screen',
     },
     {
       number: 2,
@@ -22,6 +23,7 @@ const HowItWorks = () => {
       description:
         "Fill in the required information for your chosen QR type. For example, paste a website link, add contact details, or write a custom message. Once done, click Generate QR Code to instantly create your personalized code.",
       image: step2,
+      alt: 'QR code details input form',
     },
     {
       number: 3,
@@ -29,6 +31,7 @@ const HowItWorks = () => {
       description:
         "Choose your preferred design - change colors or keep it simple in classic black and white. When you're satisfied with the look, download your QR Code in high-quality format for print or digital use.",
       image: step3,
+      alt: 'Generated QR code download preview',
     },
   ];
 
@@ -68,9 +71,9 @@ const HowItWorks = () => {
 
   return (
     <div className="bg-[#F5F5F5]/80 mt-4 md:mt-8 p-4 md:p-8 rounded-2xl">
-      <h1 className="text-3xl md:text-4xl font-extrabold text-center text-gray-800 mb-12">
+      <h2 className="text-3xl md:text-4xl font-extrabold text-center text-gray-800 mb-12">
         Create your QR Code in 3 Steps
-      </h1>
+      </h2>
 
       <div ref={timelineRef} className="max-w-6xl mx-auto relative">
         {/* Vertical timeline */}
@@ -125,12 +128,12 @@ const HowItWorks = () => {
                     </h2>
                   </div>
 
-                  <h2
+                  <h3
                     className={`hidden md:block text-2xl font-extrabold text-gray-800 ${isReversed ? 'text-right' : 'text-left'
                       }`}
                   >
                     {step.title}
-                  </h2>
+                  </h3>
 
                   <p
                     className={`text-gray-600 text-lg leading-relaxed mt-2 ${isReversed ? 'md:text-right' : 'md:text-left'
@@ -149,7 +152,7 @@ const HowItWorks = () => {
                       }`}
                   >
                     {/* {step.image || 'Image'} */}
-                    <img src={step.image} className="" />
+                    <img src={step.image} alt={step.alt} className="" />
                   </div>
                 </div>
               </div>

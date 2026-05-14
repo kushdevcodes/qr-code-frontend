@@ -2,6 +2,7 @@ import Footer from '../../../components/common/Footer';
 import Navbar from '../../../components/common/Navbar';
 import FAQs from '../../../components/home/FAQs';
 import Features from '../../../components/home/Features';
+import Heading from '../../../components/home/Heading';
 import Hero from '../../../components/home/Hero';
 import HowItWorks from '../../../components/home/HowItWorks';
 import ReadyToGetStarted from '../../../components/home/ReadyToGetStarted';
@@ -32,6 +33,7 @@ const Home = () => {
       </Helmet>
       <Navbar />
       <Hero />
+      <Heading />
       <HowItWorks />
       <UnlockMoreFeatuers />
       <Features />

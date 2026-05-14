@@ -5,9 +5,9 @@ const ReadyToGetStarted = () => {
 
     return (
         <div className="bg-[#F5F5F5]/80 mt-4 md:mt-8 rounded-2xl p-6 md:p-8">
-            <div className="flex items-center justify-center font-bold text-3xl md:text-4xl text-gray-800">
+            <h2 className="flex items-center justify-center font-bold text-3xl md:text-4xl text-gray-800">
                 Ready to get started?
-            </div>
+            </h2>
             <div className="flex items-center justify-center text-lg md:text-xl text-gray-800 mt-6">
                 Multiple QR Types with different use cases ensuring that all your needs are met
             </div>

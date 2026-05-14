@@ -60,6 +60,7 @@ const ColorPicker: React.FC<SimpleColorPickerProps> = ({
   return (
     <div className="relative inline-block" ref={pickerRef}>
       <button
+        aria-label="Select custom QR color"
         ref={buttonRef}
         type="button"
         onClick={() => setShowPicker(!showPicker)}

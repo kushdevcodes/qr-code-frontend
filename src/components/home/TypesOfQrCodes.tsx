@@ -48,7 +48,7 @@ const QrCodeTypeCard = ({ name, supportIcon, highlightFlag }: any) => (
       className={`flex flex-col items-center justify-center p-4 sm:p-6 gap-3 sm:gap-4 rounded-xl transition duration-300 ease-in-out cursor-pointer border-2 text-center h-full
       ${
         highlightFlag
-          ? "bg-blue-500 text-white border-blue-500 hover:bg-blue-600"
+          ? "bg-blue-600 text-white border-blue-500 hover:bg-blue-700"
           : "bg-white text-gray-700 border-gray-300 hover:border-blue-500 hover:shadow-lg"
       }`}
     >
@@ -76,9 +76,9 @@ const TypesOfQrCodes = () => {
       <div className="max-w-7xl mx-auto">
         {/* Title */}
         <div className="text-center mb-10">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-800">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-800">
             Multiple types of QR Codes
-          </h1>
+          </h2>
           <p className="text-base sm:text-lg text-gray-600 mt-3 sm:mt-4">
             Generate different types of QR Codes for all your needs
           </p>

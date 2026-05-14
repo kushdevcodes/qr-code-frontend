@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, useEffect } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import CustomQRCode from '../qrCodes/CustomQRCode';
 import { Upload } from 'react-feather';
@@ -71,6 +71,9 @@ const Hero = () => {
   const [showModal3, setShowModal3] = useState(false);
   const [showModal4, setShowModal4] = useState(false);
 
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const previouslyFocusedElement = useRef<HTMLElement | null>(null);
+
   const navigate = useNavigate();
 
   const qrValue = useMemo<any>(() => {
@@ -120,6 +123,79 @@ const Hero = () => {
     }
   };
 
+  useEffect(() => {
+    const isModalOpen =
+      showModal1 || showModal2 || showModal3 || selectedType === "UPI";
+
+    if (isModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [showModal1, showModal2, showModal3, selectedType]);
+
+  useEffect(() => {
+    const isModalOpen =
+      showModal1 || showModal2 || showModal3 || selectedType === "UPI";
+
+    if (!isModalOpen) return;
+
+    previouslyFocusedElement.current =
+      document.activeElement as HTMLElement;
+
+    const modal = modalRef.current;
+
+    if (!modal) return;
+
+    const focusableElements = modal.querySelectorAll<HTMLElement>(
+      'button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])'
+    );
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    firstElement?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowModal1(false);
+        setShowModal2(false);
+        setShowModal3(false);
+
+        if (selectedType === "UPI") {
+          setSelectedType("URL");
+        }
+      }
+
+      if (e.key === "Tab") {
+        if (focusableElements.length === 0) return;
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+
+      previouslyFocusedElement.current?.focus();
+    };
+  }, [showModal1, showModal2, showModal3, selectedType]);
 
   return (
     <div className="flex flex-col-reverse md:flex-row mt-4 md:mt-8 gap-4 md:gap-8">
@@ -164,6 +240,13 @@ const Hero = () => {
                 </div>
                 <div className='flex items-center gap-2'>
                   <button
+                    type="button"
+                    aria-label={
+                      isTrackingEnabled
+                        ? "Disable scan tracking"
+                        : "Enable scan tracking"
+                    }
+                    aria-pressed={isTrackingEnabled}
                     onClick={() => {
                       setIsTrackingEnabled(!isTrackingEnabled)
                       setShowModal3(true)
@@ -464,19 +547,19 @@ const Hero = () => {
             <div className='flex flex-col justify-between h-full pt-16'>
               <div className='h-full'>
                 <div className='h-full'>
-                <div className='text-xl text-gray-600 p-2'>
-                  UPI QR Code
+                  <div className='text-xl text-gray-600 p-2'>
+                    UPI QR Code
+                  </div>
+                  <div className='text-lg text-gray-400 p-2 mt-4'>
+                    Receive UPI payments easily
+                  </div>
+                  <button
+                    onClick={() => navigate("/register")}
+                    className='border-2 border-blue-600 p-2 m-2 rounded-lg text-blue-600 font-bold mt-20 cursor-pointer hover:shadow-[0_0_20px_rgba(100,100,100,0.5)]'
+                  >
+                    SIGN UP TO UNLOCK
+                  </button>
                 </div>
-                <div className='text-lg text-gray-400 p-2 mt-4'>
-                  Receive UPI payments easily
-                </div>
-                <button 
-                  onClick={() => navigate("/register")}
-                  className='border-2 border-blue-600 p-2 m-2 rounded-lg text-blue-600 font-bold mt-20 cursor-pointer hover:shadow-[0_0_20px_rgba(100,100,100,0.5)]'
-                >
-                  SIGN UP TO UNLOCK
-                </button>
-              </div>
               </div>
               <div className="flex items-center justify-between mt-10">
                 <div
@@ -517,6 +600,7 @@ const Hero = () => {
             src="/iphone-2.png"
             alt="iPhone"
             className="block max-h-[70vh] lg:h-[calc(100vh-280px)] object-contain mt-3 md:mt-30 w-auto min-w-[100px]"
+            aria-hidden="true"
           />
           <div className="absolute flex items-center justify-center top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-8 md:mt-16">
             <CustomQRCode
@@ -547,7 +631,7 @@ const Hero = () => {
         {!hasDownloaded ? (
           <button
             onClick={() => handleDownload("png")}
-            className={`absolute z-20 bottom-4 md:bottom-8 w-7/ flex items-center justify-center bg-[#FFFFFF] font-bold text-2xl md:text-3xl lg:text-4xl xl:text-5xl px-1 py-3 shadow-[0_0_20px_rgba(100,100,100,0.5)] rounded-xl cursor-pointer ${qrValue ? "text-[#036AFF]" : "text-gray-500"}`}
+            className={`absolute z-20 bottom-4 md:bottom-8 w-7/8 flex items-center justify-center bg-[#FFFFFF] font-bold text-2xl md:text-3xl lg:text-4xl xl:text-5xl px-1 py-3 shadow-[0_0_20px_rgba(100,100,100,0.5)] rounded-xl cursor-pointer ${qrValue ? "text-[#036AFF]" : "text-gray-500"}`}
             disabled={!qrValue}
           >
             DOWNLOAD PNG
@@ -563,6 +647,8 @@ const Hero = () => {
 
         <div className="hidden xl:flex flex-col absolute right-8 justify-center items-center bg-[#FFFFFF] py-4 px-2 md:px-5 mt-32 rounded-xl gap-4">
           <button
+            type="button"
+            aria-label="Select black QR color"
             onClick={() => {
               setDotsOptions({ ...dotsOptions, color: "#000000", gradient: undefined })
               setCornersDotOptions({ ...setCornersDotOptions, color: "#000000", gradient: undefined })
@@ -572,6 +658,8 @@ const Hero = () => {
             className="h-6 w-6 bg-[#000000] rounded-full"
           />
           <button
+            type="button"
+            aria-label="Select red QR color"
             onClick={() => {
               setDotsOptions({ ...dotsOptions, color: "#FF0A01", gradient: undefined })
               setCornersDotOptions({ ...cornersDotOptions, color: "#FF0A01", gradient: undefined })
@@ -581,6 +669,8 @@ const Hero = () => {
             className="h-6 w-6 bg-[#FF0A01] rounded-full"
           />
           <button
+            type="button"
+            aria-label="Select orange QR color"
             onClick={() => {
               setDotsOptions({ ...dotsOptions, color: "#FF9110", gradient: undefined })
               setCornersDotOptions({ ...setCornersDotOptions, color: "#FF9110", gradient: undefined })
@@ -590,6 +680,8 @@ const Hero = () => {
             className="h-6 w-6 bg-[#FF9110] rounded-full"
           />
           <button
+            type="button"
+            aria-label="Select yellow QR color"
             onClick={() => {
               setDotsOptions({ ...dotsOptions, color: "#FCFF03", gradient: undefined })
               setCornersDotOptions({ ...setCornersDotOptions, color: "#FCFF03", gradient: undefined })
@@ -599,6 +691,8 @@ const Hero = () => {
             className="h-6 w-6 bg-[#FCFF03] rounded-full"
           />
           <button
+            type="button"
+            aria-label="Select blue QR color"
             onClick={() => {
               setDotsOptions({ ...dotsOptions, color: "#0D19FF", gradient: undefined })
               setCornersDotOptions({ ...setCornersDotOptions, color: "#0D19FF", gradient: undefined })
@@ -622,9 +716,22 @@ const Hero = () => {
       </div>
 
       {showModal1 && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
-          <div className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center">
-            <h2 className="text-2xl font-bold mb-4">Create an Account</h2>
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-black/50 z-50"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+        >
+          <div
+            className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center"
+            ref={modalRef}
+          >
+            <h2
+              className="text-2xl font-bold mb-4"
+              id="modal-title"
+            >
+              Create an Account
+            </h2>
             <p className="text-gray-600 mb-6">
               Sign up to unlock more download options and features.
             </p>
@@ -650,8 +757,16 @@ const Hero = () => {
       )}
 
       {showModal2 && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
-          <div className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center">
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-black/50 z-50"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+        >
+          <div
+            className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center"
+            ref={modalRef}
+          >
             <h2 className="text-2xl font-bold mb-4">Create an Account</h2>
             <p className="text-gray-600 mb-6">
               Sign up to add logos to your qr code
@@ -678,8 +793,16 @@ const Hero = () => {
       )}
 
       {showModal3 && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
-          <div className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center">
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-black/50 z-50"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+        >
+          <div
+            className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center"
+            ref={modalRef}
+          >
             <h2 className="text-2xl font-bold mb-4">Create an Account</h2>
             <p className="text-gray-600 mb-6">
               Sign up to track your qr code and get analytics
@@ -710,8 +833,16 @@ const Hero = () => {
       )}
 
       {selectedType == "UPI" && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
-          <div className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center">
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-black/50 z-50"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+        >
+          <div
+            className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center"
+            ref={modalRef}
+          >
             <h2 className="text-2xl font-bold mb-4">Create an Account</h2>
             <p className="text-gray-600 mb-6">
               Sign up to track your qr code and get analytics

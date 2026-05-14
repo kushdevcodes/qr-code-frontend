@@ -72,9 +72,9 @@ const BlogsListPage = () => {
         {/* Left Panel - All Blogs */}
         <div className="md:col-span-4 lg:col-span-3 gap-8">
           <div className="bg-[#F5F5F5]/80 rounded-2xl p-4 md:p-8 ">
-            <div className="text-4xl md:text-5xl font-bold text-gray-800">
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-800">
               Blog
-            </div>
+            </h1>
             <div className="text-lg font-medium text-gray-800 mt-4">
               Unlock smarter QR Code usage with up-to-date tips, tricks, and industry news.
             </div>
