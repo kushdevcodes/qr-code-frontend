@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Eye, EyeOff } from 'react-feather';
 import { Link, useNavigate } from 'react-router-dom';
 import { baseUrl, googleClientId } from '../../common/constant';
+import { useAuth } from '../../context/AuthContext';
 
 const RegisterForm = () => {
   const [email, setEmail] = useState('');
@@ -20,6 +21,8 @@ const RegisterForm = () => {
   });
   const navigate = useNavigate();
 
+  const { login } = useAuth();
+
   const handleGoogleRegister = async (googleToken: any) => {
     try {
       setError("");
@@ -37,8 +40,10 @@ const RegisterForm = () => {
         setError(data.message || "Google signup failed");
         return;
       }
-      
-      navigate("/register-success");
+
+      // navigate("/register-success");
+      login(data.token, data.user);
+      navigate("/dashboard");
     } catch (err) {
       console.error(err);
       setError("Google signup failed.");
@@ -57,7 +62,7 @@ const RegisterForm = () => {
       window.google.accounts.id.renderButton(
         document.getElementById("googleRegisterBtn"),
         {
-          type: "standard", 
+          type: "standard",
           theme: "outline",
           size: "large",
           shape: "pill",
