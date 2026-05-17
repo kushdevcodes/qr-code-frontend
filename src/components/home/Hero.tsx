@@ -221,13 +221,13 @@ const Hero = () => {
         <div className="flex-1 flex flex-col mx-4 md:mx-8 h-full mb-4 md:mb-8">
           {selectedType == "URL" && (
             <div className='flex flex-col justify-between h-full pt-6 md:pt-0'>
-              <div className='h-full'>
-                <input
-                  type="text"
+              <div className='h-full mt-8'>
+                <textarea
                   placeholder="Enter your link"
                   onChange={handleInputChange}
                   value={inputValue}
-                  className="h-full w-full rounded-xl font-bold text-3xl md:text-4xl xl:text-5xl pb-36 placeholder-gray-400 outline-none transition-all"
+                  style={{ resize: "none" }}
+                  className="h-full w-full rounded-xl font-bold text-3xl md:text-4xl xl:text-5xl placeholder-gray-400 outline-none transition-all"
                 />
               </div>
               <div className="flex items-center justify-between">
@@ -268,12 +268,12 @@ const Hero = () => {
 
           {selectedType == "TEXT" && (
             <div className='flex flex-col justify-between h-full pt-6 md:pt-0'>
-              <div className='h-full'>
-                <input
-                  type="text"
+              <div className='h-full mt-8'>
+                <textarea
                   placeholder="Enter your text"
                   onChange={handleInputChange}
                   value={inputValue}
+                  style={{ resize: "none" }}
                   className="h-full w-full rounded-xl font-bold text-3xl md:text-4xl xl:text-5xl pb-36 placeholder-gray-400 outline-none transition-all"
                 />
               </div>
